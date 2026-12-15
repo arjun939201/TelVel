@@ -1,0 +1,17 @@
+కరోలి - weather
+కరోలి కాఁబల్కు - Weather forecast
+కరోలి కాఁదెల్పిక - Weather report
+కరోలి నటారం - Weather station
+కరోలి నిలకలు - Weather conditions
+కరోలి పోకడలు - Weather patterns
+కరోలి హెచ్చరికలు - Weather warnings
+కరోలి మార్పులు - Weather changes
+
+వలకట్టు మాటోలి - Network vocabulary
+వలకట్టు - network
+తమూవల వలకట్టు - Internet network
+తమూవల తగులింపు - Internet connection
+వలకట్టు నెప్పరం - Network speed
+వలకట్టు మిసుకులు - Network signals
+వలకట్టు త్రోవ - Network route
+వలకట్టు నటారం - Network hub

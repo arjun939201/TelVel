@@ -1,0 +1,28 @@
+(vocabulary related to production/manufacture/ఉత్పత్తి, creation/సృష్టి, creative/సృజనాత్మక and engineering/ఇంజనీరింగ్)
+1. వానకం = production/ manufacturing/ generation;
+తిండి వానకం = food production;
+మెఱుం వానకం = electricity generation;
+బ్రోము వానకం = energy generation;
+హుమా వానకం = vehicle manufacturing;
+2. ఆమతి = creation;
+అనుప ఆమతి = post creation;
+చెకుంద ఆమతి = art creation;
+వాకువ ఆమతి = story creation;
+పలుకు ఆమతి = word creation;
+3. ఆమతిపారు = creative;
+ఆమతిపారు తలపోత = creative thinking;
+ఆమతిపారు వ్రాత = creative writing;
+ఆమతిపారు చెకుందం = creative art;
+ఆమతిపారు విడఁదెంపు = creative solution;
+4. మరగారం = engineering;
+మరవైని మరగారం = mechanical engineering;
+మెఱుం మరగారం = electrical engineering;
+కట్టడాల మరగారం = civil engineering;
+కలుసు మరగారం = chemical engineering;
+
+---
+
+• మరవైని మరగారం = Mechanical Engineering
+• మెఱుం మరగారం = Electrical Engineering
+• కట్టడాల మరగారం = Civil Engineering
+• కలుసు మరగారం = Chemical Engineering

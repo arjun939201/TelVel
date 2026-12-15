@@ -1,0 +1,11 @@
+పోరు = war/battle
+కైదువు = weapon
+క్రంకరి = commander
+లెంకాది = troop
+పోరుచోను = warzone
+పోర్వించలి = warplane
+అరుముకోలు = Invasion
+రుత్తు = destruction
+పరిరుత్తు = genocide
+పోరుమానకం/పోరాఁక = ceasefire
+పరిపోరు/లోఁపోరు = civil war

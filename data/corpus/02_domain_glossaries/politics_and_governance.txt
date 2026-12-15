@@ -1,0 +1,18 @@
+1. ప్రెమ్మాట అమరపు సీమలు (political system-based countries)
+1.. పరియేలకము (republic)
+2. మన్యకట్టి ఱేనికము (constitutional monarchy)
+3. ఎలందారు ఱేనికము (Absolute monarchy)
+4. ఎనేట ఱేనికము (one-party monarchy)
+5. లెంకటి దొరతనము (Military regime)
+2. దొరతన కట్టుబడి సీమలు (government structural countries)
+1.. ఎనైక సీమ (unitary country)
+2. దరికూటాప సీమ (federal country)
+
+---
+
+• పరియేలకము = Republic
+• మన్యకట్టి ఱేనికము = Constitutional Monarchy
+• ఎలందారు ఱేనికము = Absolute Monarchy
+• లెంకటి దొరతనము = Military Regime
+• ఎనైక సీమ = Unitary Country
+• దరికూటాప సీమ = Federal Country

@@ -1,0 +1,29 @@
+నెంతాది పెంపుకాను/పెంపరి = Software developer
+నెరపోగు పెంపుగారం = Full stack devlopment
+వల పెంపుగారం = web development
+మునుకొన పెంపుకాను/పెంపరి = Frontend developer
+వెనుకొన పెంపుకాను/పెంపరి = Backend developer
+ఆట పెంపుకాను/పెంపరి = Game devloper
+ఏలితెలివి మరకాను = AI engineer
+వాడుకరితెర కాగీటరి = User Interface designer
+తెల్వందాది సరియేలరి = Database administrator
+చేపట్టు నెఱపరి = project manager
+ఉర్వాది బిసకాను = Hardware technicians
+
+---
+
+• ఏలితెలివి మరకాను = AI Engineer
+• నెంతాది పెంపుకాను = Software Developer
+• నెరపోగు పెంపుగారం = Full-stack Development
+• వల పెంపుగారం = Web Development
+• మునుకొన పెంపుకాను = Frontend Developer
+• వెనుకొన పెంపుకాను = Backend Developer
+• ఆట పెంపుకాను = Game Developer
+• వాడుకరితెర కాగీటరి = UI Designer
+• తెల్వందాది సరియేలరి = Database Administrator
+• చేపట్టు నెఱపరి = Project Manager
+• ఉర్వాది బిసకాను = Hardware Technician
+• చేవీనపు పనిమారపు అమరం = Mobile Operating System
+• చేవీనపు వయ్యాలికాను = Mobile Browser
+• గుర్తీవియ = Memory Card
+• తెల్వంద పైలము = Data Security

@@ -1,0 +1,10 @@
+***(ఆఫీస్ నిబంధనలు & భద్రతా సూచనలు)***
+1. తెల్వంద పైలము (Data security)
+* వలకట్టు దాటుమాటనూ తెల్వందాది చొరనీవి లోరువులను ఎవరితోనూ పంచుకోవద్దు. / Do not share network password and database access keys.
+* వరవరి ప్రాకంలోకి అకమణియ సోరణ నిండా వదాటిదం. /Unauthorized entry into the server room is strictly prohibited.
+* మైతిమూటుల్లోకి మైకొనని నెంతాదీలను దిగుమతి చేయకూడదు. /Do not download unapproved software onto company devices.
+2. కెలసమిలి నడత (workplace conduct)
+* ఉమ్మడి కెలసమిలీల్లో మిన్నకాన్ని పాటించాలి. /keep silence in shared workplaces.
+* పనికారులో వేదార చేవీనాలను మిన్నక నిల్కలో ఉంచాలి. /Set personal phones to silent mode during work time.
+3. చౌకట్ల జరిపిడి (Compliance)
+* జవదాఁటు వలన వైనర చైదులు లేదా కట్టుకోలులు ఉంటాయి. /Violations will result in immediate disciplinary action or fines.

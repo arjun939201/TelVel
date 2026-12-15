@@ -1,0 +1,32 @@
+**చేవీనం - cellphone, mobile. hand phone**
+చేవీనపు మేవరం - Mobile camera
+చేవీనపు తెఱ - Mobile screen
+చేవీనపు పనిముట్టు - Mobile accessory
+చేవీనపు నిలవ - Mobile storage
+చేవీనపు వ్రాజాటన - Mobile notification
+చేవీనపు పైలం - mobile security
+**చేవీనపు వరవలు (services)**:
+చేవీనపు పల్కు వరవ - Mobile call service
+చేవీనపు వేగు వరవ - Mobile MSG service
+చేవీనపు తెల్వందం వరవ - Mobile data service 
+చేవీనపు వలకట్టు - Mobile network.
+చేవీనపు తెల్వందం - Mobile data.
+చేవీనపు చెల్లింపు - Mobile payment.
+**చేవీనపు పనిముట్టులు (accessories):**
+చేవీనపు బ్రోంకాను - Mobile charger.
+చేవీనపు వెన్కప్పు - Mobile backcover.
+చేవీనపు తలవీనం - Mobile headphone.
+చేవీనపు బ్రోమాది - Mobile power bank.
+చేవీనపు తెఱఁగాఁపి - Mobile screen protector.
+**చేవీనపు నెంతాది (software):**
+చేవీనపు ఠవణం - Mobile application.
+చేవీనపు ఆటలు- Mobile games.
+చేవీనపు పనిమారపు అమరం - Mobile operating system.
+చేవీనపు నెంతాది క్రోచీదం - Mobile software update.
+చేవీనపు వయ్యాలికాను - Mobile browser.
+**కొరముట్టు పాయలు - hardware parts**:
+మీటపలక - Keyboard.
+ఎడచూపు - screen/TV.
+గుర్తీవియ - memory card.
+పక్కణి - battery.
+చేవీనపు నిలవ - Mobile storage
