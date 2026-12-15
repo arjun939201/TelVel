@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>చదువు - వ్యాసాలు &amp; వాకువలు</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .search-bar {
+      width: 100%;
+      max-width: 520px;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 10px auto 15px;
+      display: block;
+      box-sizing: border-box;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin: 6px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #0078d7;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #005bb5;
+    }
+    .btn.active-tab {
+      background: #004488;
+      font-weight: bold;
+    }
+    .back-btn {
+      background: #444;
+    }
+    .back-btn:hover {
+      background: #222;
+    }
+    .article-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    .article-item {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .article-item:hover {
+      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+    }
+    .article-item h3 {
+      margin: 8px 0 6px;
+      color: #0078d7;
+      font-size: 18px;
+    }
+    .article-item p {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      background: #e8f2fc;
+      color: #0078d7;
+      padding: 3px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+    .content {
+      display: none;
+      max-width: 800px;
+      margin: auto;
+      padding: 24px;
+      text-align: left;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .reader-text {
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #222;
+    }
+    .glossary-box {
+      margin-top: 20px;
+      padding: 14px;
+      background: #f5f7fa;
+      border-left: 4px solid #0078d7;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <!-- Home / Article List -->
+  <div class="container" id="home">
+    <div class="top-nav">
+      <button class="btn back-btn" onclick="window.location.href='../index.html'">← ముంగిలి</button>
+      <h2 style="margin:0;">📖 ఇవి చదవండి (వ్యాసాలు, వార్తలు &amp; వాకువలు)</h2>
+      <button class="btn" onclick="window.location.href='category.html'">మాటలమూట</button>
+    </div>
+
+    <input type="text" id="artSearch" class="search-bar" placeholder="వ్యాసం పేరు లేదా విషయంతో వెతకండి...">
+
+    <div id="filterTabs">
+      <button class="btn active-tab" data-tag="ALL">అన్నీ</button>
+    </div>
+
+    <div id="articleGrid" class="article-list">తెస్తున్నా...</div>
+  </div>
+
+  <!-- Reader View -->
+  <div class="content" id="content">
+    <button class="btn back-btn" onclick="goBack()">⬅ వెనక్కి</button>
+    <span class="tag-pill" id="readerTag" style="margin-left:10px;"></span>
+    <h2 id="title" style="color:#0078d7; margin-top:14px;"></h2>
+    <div id="text" class="reader-text"></div>
+    <div id="glossaryBox" class="glossary-box" style="display:none;">
+      <strong>📚 మేలిమి మాటల అర్థాలు (Glossary):</strong>
+      <div id="glossaryContent" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let allArticles = [];
+    let selectedTag = 'ALL';
+
+    function openArticle(art) {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      document.getElementById("readerTag").innerText = art.tag;
+      document.getElementById("title").innerText = art.title;
+      document.getElementById("text").innerText = art.body;
+
+      const gBox = document.getElementById("glossaryBox");
+      if (art.glossary) {
+        gBox.style.display = "block";
+        document.getElementById("glossaryContent").innerText = art.glossary;
+      } else {
+        gBox.style.display = "none";
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      document.getElementById("content").style.display = "none";
+      document.getElementById("home").style.display = "block";
+    }
+
+    function renderArticles() {
+      const q = document.getElementById("artSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("articleGrid");
+
+      const filtered = allArticles.filter(a => {
+        if (selectedTag !== 'ALL' && a.tag !== selectedTag) return false;
+        return !q || a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p>ఈ విభాగంలో వ్యాసాలు దొరకలేదు.</p>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <div class="article-item" data-id="${TelVel.esc(a.id)}">
+          <div>
+            <span class="tag-pill">${TelVel.esc(a.tag)}</span>
+            <h3>${TelVel.esc(a.title)}</h3>
+            <p>${TelVel.esc(a.body)}</p>
+          </div>
+          <div style="margin-top:10px; font-size:13px; color:#0078d7; font-weight:bold;">
+            ${a.glossary ? '📚 అర్థాల పట్టిక ఉంది • ' : ''}చదవండి →
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.article-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const found = allArticles.find(x => x.id === el.dataset.id);
+          if (found) openArticle(found);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      allArticles = await TelVel.loadAllArticles();
+
+      const tags = [...new Set(allArticles.map(a => a.tag))];
+      const tabs = document.getElementById('filterTabs');
+      tags.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.dataset.tag = t;
+        btn.textContent = t;
+        tabs.appendChild(btn);
+      });
+
+      tabs.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabs.querySelectorAll('.btn').forEach(b => b.classList.remove('active-tab'));
+          btn.classList.add('active-tab');
+          selectedTag = btn.dataset.tag;
+          renderArticles();
+        });
+      });
+
+      document.getElementById('artSearch').addEventListener('input', renderArticles);
+      renderArticles();
+    });
+  </script>
+</body>
+</html>

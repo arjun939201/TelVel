@@ -2,223 +2,384 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>తెలుగు తెల్లడి (TelVel) — మేలిమి తెలుగు నిఘంటువు &amp; సాహిత్యం</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>తెలుగు తెల్లడి - Main Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { color: #333; margin-bottom: 20px; }
+
+    /* Search Section */
+    .search-box {
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      background: orange;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+    }
+    button:hover { background: #0056b3; }
+
+    .filter-row {
+      width: 90%;
+      max-width: 600px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #444;
+    }
+    .filter-row label {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .button-row {
+      width: 90%;
+      max-width: 600px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    /* Results + Random Word + Vocab */
+    .result-box, .random-box, .vocab-box {
+      width: 90%;
+      max-width: 600px;
+      min-height: 120px;
+      margin-top: 15px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 10px;
+      text-align: left;
+      box-sizing: border-box;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+    .box-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .result-entry {
+      margin-bottom: 8px;
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      line-height: 1.5;
+    }
+    .entry-word {
+      font-weight: bold;
+      color: #222;
+      font-size: 17px;
+    }
+    .entry-meaning {
+      color: #333;
+      margin-top: 2px;
+    }
+    .entry-examples {
+      margin-top: 4px;
+      padding-left: 12px;
+      font-size: 14px;
+      color: #555;
+    }
+    .category-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 5px;
+    }
+    mark {
+      background: #ffe66d;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .nav-buttons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-buttons button {
+      flex: 1;
+      margin: 0 5px;
+      background: #28a745;
+    }
+    .nav-buttons button:hover { background: #1e7e34; }
+
+    /* Read / Navigation Buttons */
+    .read-btn {
+      padding: 12px 18px;
+      font-size: 16px;
+      background: #6c63ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .read-btn:hover { background: #5147d8; }
+
+    #vocabContent pre {
+      background: #f4f4f4;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    #vocabContent h2 {
+      color: #1565c0;
+      margin: 0 0 8px 0;
+      font-size: 17px;
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">తెల్లడి (Dictionary)</a>
-      <a href="pages/articles.html">వ్యాసాలు &amp; వాకువలు</a>
-      <a href="pages/grammar.html">జక్కం (Grammar)</a>
-      <a href="pages/collections.html">మాటలమూట</a>
-      <a href="pages/script.html">అక్షర సాధన</a>
-      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
-    </nav>
+  <h1>📖 తెలుగు తెల్లడి</h1>
+
+  <!-- Search -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ఏదైనా వెతకండి..." autocomplete="off">
+    <button onclick="searchWord()">వెతుకు</button>
   </div>
-</header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>మేలిమి తెలుగు తెల్లడి</h1>
-      <p>అలనాటి వాడుక తెలుగు మాటలను, నూతన మాటకట్లను, వ్యాకరణ నియమాలను మరియు ఇందీవలి వ్యాసాలను ఒకే చోట అన్వేషించండి.</p>
+  <div class="filter-row">
+    <label><input type="radio" name="searchScope" value="all" checked> అన్నీ</label>
+    <label><input type="radio" name="searchScope" value="word"> పదం మాత్రమే</label>
+    <label><input type="radio" name="searchScope" value="melimi"> మేలిమి మాటోలి</label>
+  </div>
 
-      <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="తెలుగు లేదా ఆంగ్ల పదం వెతకండి (ఉదా: ఏలితెలివి, AI, నెమ్మనం, internet)..." autocomplete="off">
-        <button class="btn" id="searchBtn">🔎 వెతుకు</button>
-      </div>
-
-      <div class="chips" id="modeChips">
-        <button class="chip active" data-mode="all">అన్ని విభాగాలు</button>
-        <button class="chip" data-mode="word">పదం మాత్రమే (Headword)</button>
-        <button class="chip" data-mode="melimi">మేలిమి మాటోలి</button>
-        <button class="chip" data-mode="examples">ఉదాహరణలతో</button>
-      </div>
-    </section>
-
-    <div class="stats-grid">
-      <div class="stat-card"><div class="stat-num" id="statWords">—</div><div class="stat-label">మొత్తం మాటలు (Entries)</div></div>
-      <div class="stat-card"><div class="stat-num" id="statArticles">—</div><div class="stat-label">వ్యాసాలు &amp; వాకువలు</div></div>
-      <div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">వ్యాకరణ విభాగాలు</div></div>
-      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">మేలిమి తెలుగు స్ఫూర్తి</div></div>
+  <!-- Search Result -->
+  <div class="result-box">
+    <div class="box-title">
+      <span>🔎 వెతుకు పంటకాలు</span>
+      <span id="resultCount" style="font-size:13px; font-weight:normal; color:#666;"></span>
     </div>
-
-    <section id="searchSection" style="display:none; margin-bottom: 2rem;">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title" id="resultCount">🔎 వెతుకు పంటకాలు</div>
-          <button class="btn btn-outline btn-sm" id="clearSearch">✕ క్లియర్</button>
-        </div>
-        <div id="searchResults" class="word-list"></div>
-        <div id="loadMoreWrap" style="text-align:center; margin-top:1rem; display:none;">
-          <button class="btn btn-outline btn-sm" id="loadMoreBtn">మరిన్ని పంటకాలు చూపు</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🎲 ఈనాటి మేలిమి పలుకు</div>
-          <div style="display:flex; gap:0.4rem;">
-            <button class="btn btn-outline btn-sm" id="prevWordBtn">←</button>
-            <button class="btn btn-outline btn-sm" id="nextWordBtn">→</button>
-          </div>
-        </div>
-        <div id="randomWordBox">తెస్తున్నా...</div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📰 తాజా వ్యాసం / వాకువ</div>
-          <a href="pages/articles.html" class="btn btn-outline btn-sm">అన్నీ చదవండి →</a>
-        </div>
-        <div id="featuredArticleBox">తెస్తున్నా...</div>
-      </div>
+    <div id="searchResult">ఇంకా వెతకలేదు.</div>
+    <div id="moreBtnWrap" style="text-align:center; margin-top:10px; display:none;">
+      <button style="background:#28a745; font-size:14px; padding:7px 14px;" onclick="renderMoreResults()">మరిన్ని చూపు</button>
     </div>
+  </div>
 
-    <section style="margin-top: 2rem;">
-      <div class="grid-3">
-        <a href="pages/articles.html" class="article-card" style="text-decoration:none;">
-          <div>
-            <span class="badge badge-accent">వ్యాసాలు • వార్తలు • వాకువలు</span>
-            <h3 style="margin-top:0.5rem;">📖 ఇందీవలి వ్యాసాలు &amp; కథలు</h3>
-            <p class="article-excerpt" style="margin-top:0.4rem;">విజ్ఞానం, లోక వార్తలు, నుడి పరిశోధన, మరియు రావాకువల కథలను మేలిమి తెలుగులో చదవండి.</p>
-          </div>
-          <span style="color:var(--primary); font-weight:600; font-size:0.92rem;">చదవడానికి తెరవండి →</span>
-        </a>
+  <!-- Random Word -->
+  <div class="random-box">
+    <div class="box-title">
+      <span>🎲 మీకోసం</span>
+      <span id="wordTotalBadge" style="font-size:12px; font-weight:normal; color:#666;"></span>
+    </div>
+    <div id="randomWord">తెస్తున్నా...</div>
+    <div class="nav-buttons">
+      <button onclick="prevWord()">← వెనకది</button>
+      <button onclick="nextWord()">తర్వాతది →</button>
+    </div>
+  </div>
 
-        <a href="pages/grammar.html" class="article-card" style="text-decoration:none;">
-          <div>
-            <span class="badge badge-accent">నుడికట్టు • మాటకట్టు</span>
-            <h3 style="margin-top:0.5rem;">⚙️ మేలిమి తెలుగు జక్కం</h3>
-            <p class="article-excerpt" style="margin-top:0.4rem;">విభక్తి సవరణలు, మునుజేర్పులు (Prefixes), వెనుజేర్పులు (Suffixes), మరియు కొత్త మాటల నిర్మాణ సూత్రాలు.</p>
-          </div>
-          <span style="color:var(--primary); font-weight:600; font-size:0.92rem;">సూత్రాలు చూడండి →</span>
-        </a>
+  <!-- Vocabulary Section -->
+  <div class="vocab-box">
+    <div class="box-title">🗂️ మాటోలి (vocabulary)</div>
+    <div id="vocabContent">తెస్తున్నా...</div>
+    <div class="nav-buttons">
+      <button onclick="prevVocab()">← వెనకది</button>
+      <button onclick="nextVocab()">తర్వాతది →</button>
+    </div>
+  </div>
 
-        <a href="pages/collections.html" class="article-card" style="text-decoration:none;">
-          <div>
-            <span class="badge badge-accent">వింగడాలు • ప్రత్యేక సేకరణలు</span>
-            <h3 style="margin-top:0.5rem;">🗂️ మాటలమూట &amp; విభాగాలు</h3>
-            <p class="article-excerpt" style="margin-top:0.4rem;">పేరుకలు, చైవులు, సాటిమాటలు, జాతీయాలు, సామెతలు, తెలుగు నెలలు, వారాలు మరియు రంగుల పేర్లు.</p>
-          </div>
-          <span style="color:var(--primary); font-weight:600; font-size:0.92rem;">విభాగాలు తెరవండి →</span>
-        </a>
-      </div>
-    </section>
-  </main>
+  <div class="button-row">
+    <button class="read-btn" onclick="window.location.href='pages/read.html'">చదువు (వ్యాసాలు &amp; వాకువలు)</button>
+    <button class="read-btn" onclick="window.location.href='pages/grammar.html'">జక్కం (Grammar)</button>
+    <button class="read-btn" onclick="window.location.href='pages/category.html'">మాటలమూట</button>
+    <button class="read-btn" onclick="window.location.href='pages/script.html'">అక్షర సాధన</button>
+  </div>
 
-  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
   <script src="assets/js/app.js"></script>
   <script>
-    let allEntries = [], filteredEntries = [], shownCount = 0, searchMode = 'all', randomIdx = 0;
+    let allEntries = [];
+    let currentMatches = [];
+    let renderedCount = 0;
+    let currentIndex = 0;
 
-    function renderEntryCard(entry, query = '') {
+    function formatEntry(entry, query = '') {
       const exHtml = (entry.examples && entry.examples.length)
-        ? `<div class="word-examples">${entry.examples.map(e => `<div>• ${TelVel.highlight(e, query)}</div>`).join('')}</div>`
+        ? `<div class="entry-examples">${entry.examples.map(ex => `<div>• ${TelVel.highlight(ex, query)}</div>`).join('')}</div>`
         : '';
       return `
-        <div class="word-item">
-          <div class="word-head">
-            <div>
-              <span class="word-term">${TelVel.highlight(entry.word, query)}</span>
-              ${entry.role ? `<span class="badge" style="margin-left:0.4rem;">${TelVel.esc(entry.role)}</span>` : ''}
-            </div>
-            <span class="badge badge-accent">${TelVel.esc(entry.category)}</span>
+        <div class="result-entry">
+          <div>
+            <span class="entry-word">${TelVel.highlight(entry.word, query)}</span>
+            ${entry.role ? `<span class="category-label">${TelVel.esc(entry.role)}</span>` : ''}
+            <span class="category-label">${TelVel.esc(entry.category)}</span>
           </div>
-          ${entry.meaning ? `<div class="word-meaning">${TelVel.highlight(entry.meaning, query)}</div>` : ''}
+          ${entry.meaning ? `<div class="entry-meaning">${TelVel.highlight(entry.meaning, query)}</div>` : ''}
           ${exHtml}
         </div>`;
     }
 
-    function performSearch() {
-      const q = document.getElementById('searchInput').value.trim();
-      const sec = document.getElementById('searchSection');
-      const box = document.getElementById('searchResults');
-      const countEl = document.getElementById('resultCount');
-      const moreWrap = document.getElementById('loadMoreWrap');
+    function showRandomWord() {
+      const box = document.getElementById("randomWord");
+      if (allEntries.length === 0) {
+        box.innerText = "పదాలు దొరకలేదు.";
+        return;
+      }
+      box.innerHTML = formatEntry(allEntries[currentIndex]);
+    }
 
-      if (!q) { sec.style.display = 'none'; return; }
-      sec.style.display = 'block';
-      const ql = q.toLowerCase();
+    function nextWord() {
+      if (allEntries.length > 0) {
+        currentIndex = (currentIndex + 1) % allEntries.length;
+        showRandomWord();
+      }
+    }
 
-      filteredEntries = allEntries.filter(e => {
-        if (searchMode === 'melimi' && !e.category.includes('మేలిమి')) return false;
-        if (searchMode === 'examples' && (!e.examples || e.examples.length === 0)) return false;
-        if (searchMode === 'word') return e.word.toLowerCase().includes(ql);
+    function prevWord() {
+      if (allEntries.length > 0) {
+        currentIndex = (currentIndex - 1 + allEntries.length) % allEntries.length;
+        showRandomWord();
+      }
+    }
+
+    function searchWord() {
+      const query = document.getElementById("searchInput").value.trim();
+      const resultBox = document.getElementById("searchResult");
+      const countEl = document.getElementById("resultCount");
+      const moreWrap = document.getElementById("moreBtnWrap");
+
+      if (!query) {
+        resultBox.innerHTML = "ఏదైనా వ్రాయండి...";
+        countEl.textContent = "";
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      const scope = document.querySelector('input[name="searchScope"]:checked').value;
+      const ql = query.toLowerCase();
+
+      currentMatches = allEntries.filter(e => {
+        if (scope === 'melimi' && !e.category.includes('మేలిమి')) return false;
+        if (scope === 'word') return e.word.toLowerCase().includes(ql);
         return e.word.toLowerCase().includes(ql) ||
                (e.meaning && e.meaning.toLowerCase().includes(ql)) ||
                (e.examples && e.examples.some(ex => ex.toLowerCase().includes(ql)));
       });
 
-      countEl.textContent = `🔎 "${q}" కోసం ${filteredEntries.length} పంటకాలు దొరికాయి`;
-      box.innerHTML = '';
-      shownCount = 0;
+      renderedCount = 0;
+      resultBox.innerHTML = "";
+      countEl.textContent = `${currentMatches.length} పంటకాలు`;
 
-      if (!filteredEntries.length) {
-        box.innerHTML = `<div style="padding:1rem; color:var(--text-muted);">❌ ఈ మాట దొరకలేదు. వేరే పదంతో ప్రయత్నించండి.</div>`;
-        moreWrap.style.display = 'none';
+      if (currentMatches.length === 0) {
+        resultBox.innerHTML = "❌ ఈ పదం దొరకలేదు.";
+        moreWrap.style.display = "none";
         return;
       }
-      appendMoreResults(q);
+
+      renderMoreResults();
     }
 
-    function appendMoreResults(q) {
-      const box = document.getElementById('searchResults');
-      const batch = filteredEntries.slice(shownCount, shownCount + 30);
-      box.insertAdjacentHTML('beforeend', batch.map(e => renderEntryCard(e, q)).join(''));
-      shownCount += batch.length;
-      document.getElementById('loadMoreWrap').style.display = shownCount < filteredEntries.length ? 'block' : 'none';
+    function renderMoreResults() {
+      const query = document.getElementById("searchInput").value.trim();
+      const resultBox = document.getElementById("searchResult");
+      const moreWrap = document.getElementById("moreBtnWrap");
+      const batch = currentMatches.slice(renderedCount, renderedCount + 30);
+      resultBox.insertAdjacentHTML('beforeend', batch.map(e => formatEntry(e, query)).join(''));
+      renderedCount += batch.length;
+      moreWrap.style.display = renderedCount < currentMatches.length ? 'block' : 'none';
     }
 
-    function showRandomWord() {
-      if (allEntries.length) document.getElementById('randomWordBox').innerHTML = renderEntryCard(allEntries[randomIdx]);
+    // Vocabulary Sections from pages/vocabulary.html
+    let vocabSections = [];
+    let vocabIndex = 0;
+
+    async function loadVocabulary() {
+      try {
+        const res = await fetch('pages/vocabulary.html');
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        vocabSections = Array.from(doc.querySelectorAll('section'));
+        if (vocabSections.length === 0) {
+          document.getElementById('vocabContent').innerText = "ఏమిలేవు🙃";
+        } else {
+          vocabIndex = 0;
+          showVocab();
+        }
+      } catch {
+        document.getElementById('vocabContent').innerText = "ఏదీ తేవలేకపోయా🥲.";
+      }
+    }
+
+    function showVocab() {
+      if (vocabSections.length === 0) return;
+      document.getElementById('vocabContent').innerHTML = vocabSections[vocabIndex].innerHTML;
+    }
+
+    function nextVocab() {
+      if (vocabSections.length > 0) {
+        vocabIndex = (vocabIndex + 1) % vocabSections.length;
+        showVocab();
+      }
+    }
+
+    function prevVocab() {
+      if (vocabSections.length > 0) {
+        vocabIndex = (vocabIndex - 1 + vocabSections.length) % vocabSections.length;
+        showVocab();
+      }
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-      const [dict, articles] = await Promise.all([TelVel.loadAllDictionary(), TelVel.loadAllArticles()]);
-      allEntries = dict;
-      document.getElementById('statWords').textContent = dict.length.toLocaleString();
-      document.getElementById('statArticles').textContent = articles.length.toLocaleString();
-
-      const rich = dict.filter(d => d.meaning && d.meaning.length > 2);
-      if (rich.length) randomIdx = dict.indexOf(rich[Math.floor(Math.random() * rich.length)]);
-      showRandomWord();
-
-      if (articles.length) {
-        const art = articles[0];
-        document.getElementById('featuredArticleBox').innerHTML = `
-          <span class="badge badge-accent">${TelVel.esc(art.tag)}</span>
-          <h3 style="margin:0.55rem 0 0.4rem; color:var(--primary); font-family:'Noto Serif Telugu',serif;">${TelVel.esc(art.title)}</h3>
-          <p class="article-excerpt">${TelVel.esc(art.body)}</p>
-          <div style="margin-top:0.85rem;">
-            <a href="pages/articles.html?id=${encodeURIComponent(art.id)}" class="btn btn-sm">పూర్తిగా చదవండి →</a>
-          </div>`;
+      allEntries = await TelVel.loadAllDictionary();
+      document.getElementById('wordTotalBadge').textContent = `మొత్తం ${allEntries.length} మాటలు`;
+      if (allEntries.length > 0) {
+        currentIndex = Math.floor(Math.random() * allEntries.length);
       }
+      showRandomWord();
+      loadVocabulary();
 
       let timer;
-      const input = document.getElementById('searchInput');
-      input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(performSearch, 180); });
-      input.addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
-      document.getElementById('searchBtn').addEventListener('click', performSearch);
-      document.getElementById('clearSearch').addEventListener('click', () => { input.value = ''; performSearch(); });
-      document.getElementById('loadMoreBtn').addEventListener('click', () => appendMoreResults(input.value.trim()));
-
-      document.querySelectorAll('#modeChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#modeChips .chip').forEach(c => c.classList.remove('active'));
-          btn.classList.add('active');
-          searchMode = btn.dataset.mode;
-          performSearch();
-        });
+      const input = document.getElementById("searchInput");
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(searchWord, 180);
       });
-
-      document.getElementById('nextWordBtn').addEventListener('click', () => { randomIdx = (randomIdx + 1) % allEntries.length; showRandomWord(); });
-      document.getElementById('prevWordBtn').addEventListener('click', () => { randomIdx = (randomIdx - 1 + allEntries.length) % allEntries.length; showRandomWord(); });
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") searchWord();
+      });
+      document.querySelectorAll('input[name="searchScope"]').forEach(r =>
+        r.addEventListener("change", searchWord)
+      );
     });
   </script>
 </body>

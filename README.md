@@ -1,36 +1,30 @@
-# తెలుగు తెల్లడి (TelVel) — Melimi Telugu Dictionary, Grammar & Literature
+# తెలుగు తెల్లడి (TelVel)
 
-A lightweight, zero-dependency static web application for **Melimi Telugu (మేలిమి తెలుగు)** — featuring an instant unified dictionary search, modern essays & news analyses, classical & generative grammar rules, thematic word collections, and interactive Telugu script tracing.
+A lightweight static web application for **Melimi Telugu (మేలిమి తెలుగు)** — featuring dictionary search, articles & stories, grammar rules, word categories, and Telugu script tracing.
 
 ## Folder Structure
 
 ```text
 TelVel/
-├── index.html                    # Main Dictionary Search & Discovery Dashboard
+├── index.html                    # Main Dictionary Search & Explorer
 ├── pages/
-│   ├── articles.html             # Essays, News Analyses, Etymology & Stories Reader
+│   ├── read.html                 # Articles, News Analyses, Etymology & Stories Reader
 │   ├── grammar.html              # Melimi Telugu Word-Building & Traditional Grammar
-│   ├── collections.html          # Parts-of-Speech & Cultural Word Collections
-│   └── script.html               # Interactive Telugu Alphabet Tracing Practice
+│   ├── category.html             # Parts-of-Speech & Word Collections Explorer
+│   ├── vocabulary.html           # Thematic Telugu Names & Lists
+│   └── script.html               # Interactive Telugu Alphabet Tracing
 ├── assets/
-│   ├── css/style.css             # Responsive Theme (Light & Dark Mode)
 │   └── js/app.js                 # Unified Data Loader, Corpus Parser & Search Engine
 └── data/
     ├── corpus/
     │   ├── mtposts.txt           # Upload your full `mtposts.txt` here
     │   └── mtgram.txt            # Upload your full `mtgram.txt` here
-    ├── dictionary.txt            # Core antonym/word pairs
-    ├── dictionary2.txt           # Extended Telugu-English lexicon
-    ├── vocabulary_structured.txt # Structured entries with examples
-    ├── grammar/                  # 19 categorized grammar & POS `.txt` files
+    ├── dictionary.txt
+    ├── dictionary2.txt
+    ├── vocabulary_structured.txt
+    ├── grammar/                  # Categorized grammar & POS `.txt` files
     └── texts/                    # Stories, quotes, Sanskrit comparisons & collections
 ```
 
-## How to Add Your Full Corpus (`mtposts.txt` & `mtgram.txt`)
-1. Open the `data/corpus/` directory in this repository.
-2. Replace the placeholder `mtposts.txt` and `mtgram.txt` files with your full files using the **exact same filenames** (`data/corpus/mtposts.txt` and `data/corpus/mtgram.txt`).
-3. The web app automatically parses all essays, inline glossaries, domain word lists, and grammar rules on page load.
-
-## Running Locally or on GitHub Pages
-- **GitHub Pages:** Enable GitHub Pages from **Settings → Pages → Deploy from branch (`main` / root)**.
-- **Local Preview:** Run `python3 -m http.server 8000` in the root folder and visit `http://localhost:8000`.
+## Uploading `mtposts.txt` and `mtgram.txt`
+Replace the placeholder files inside `data/corpus/` (`data/corpus/mtposts.txt` and `data/corpus/mtgram.txt`) with your full files using the exact same filenames. The site will automatically parse and display all vocabulary entries, essays, inline glossaries, and grammar rules.

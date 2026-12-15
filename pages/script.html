@@ -1,152 +1,198 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>తెలుగు అక్షర సాధన — తెలుగు తెల్లడి</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <style>
-    .guide-text { fill: none; stroke: var(--border); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-    .demo-trace { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-    .user-trace { fill: none; stroke: var(--primary); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>తెలుగు అక్షరాల ట్రేసింగ్</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans Telugu', sans-serif;
+  background: #f4fbff;
+  text-align: center;
+  padding: 15px;
+}
+
+h2 { margin: 12px 0 5px; }
+
+#progress { font-weight: 600; }
+
+.container {
+  width: 95%;
+  max-width: 600px;
+  margin: auto;
+}
+
+svg {
+  width: 100%;
+  height: 260px;
+  background: white;
+  border-radius: 14px;
+  margin: 12px 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  touch-action: none;
+}
+
+.guideText {
+  fill: none;
+  stroke: #ddd;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.traceText {
+  fill: none;
+  stroke: #4CAF50;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.demoTrace {
+  fill: none;
+  stroke: #2196F3;
+  stroke-width: 6;
+}
+
+.glider { fill: #ff5722; }
+
+button {
+  padding: 8px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+
+#message {
+  font-weight: 600;
+  color: green;
+}
+</style>
 </head>
 <body>
-  <header class="navbar">
-  <div class="nav-inner">
-    <a href="../index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
-    <nav class="nav-links">
-      <a href="../index.html">తెల్లడి (Dictionary)</a>
-      <a href="articles.html">వ్యాసాలు &amp; వాకువలు</a>
-      <a href="grammar.html">జక్కం (Grammar)</a>
-      <a href="collections.html">మాటలమూట</a>
-      <a href="script.html" class="active">అక్షర సాధన</a>
-      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
-    </nav>
+
+<button style="background:#444;" onclick="window.location.href='../index.html'">← ముంగిలి</button>
+<h2>తెలుగు అక్షరాల ట్రేసింగ్</h2>
+<div id="progress"></div>
+
+<div class="container">
+  <svg id="demoSvg" viewBox="0 0 400 260">
+    <text id="demoLetter" class="guideText" x="200" y="185" text-anchor="middle" font-size="180">అ</text>
+    <text id="demoTrace" class="demoTrace" x="200" y="185" text-anchor="middle" font-size="180">అ</text>
+  </svg>
+
+  <svg id="practiceSvg" viewBox="0 0 400 260">
+    <text id="guideLetter" class="guideText" x="200" y="185" text-anchor="middle" font-size="180">అ</text>
+    <path id="freehandPath" class="traceText" d=""></path>
+    <circle id="glider" class="glider" r="6" cx="-20" cy="-20"></circle>
+  </svg>
+
+  <div>
+    <button onclick="prevLetter()">← వెనక అక్షరం</button>
+    <button onclick="resetPractice()">తుడిచివేయి</button>
+    <button onclick="nextLetter()">తర్వాతి అక్షరం →</button>
   </div>
-</header>
 
-  <main class="container" style="text-align:center;">
-    <section class="hero" style="padding-bottom:1rem;">
-      <h1>✍️ తెలుగు అక్షరాల ట్రేసింగ్ సాధన</h1>
-      <p>పై చిత్రంలో అక్షరం వ్రాసే విధానాన్ని గమనించి, క్రింది గీతపై మీ వేలితో లేదా మౌస్‌తో దిద్దండి.</p>
-      <div id="progress" style="font-weight:700; color:var(--primary); font-size:1.1rem;"></div>
-    </section>
+  <div id="message"></div>
+</div>
 
-    <div class="grid-2" style="max-width:900px; margin:0 auto;">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">👀 నమూనా (Demo)</div>
-          <button class="btn btn-outline btn-sm" id="replayBtn">↻ మళ్ళీ చూపు</button>
-        </div>
-        <svg id="demoSvg" class="trace-svg" viewBox="0 0 400 240">
-          <text id="demoLetter" class="guide-text" x="200" y="175" text-anchor="middle" font-size="165">అ</text>
-          <text id="demoTrace" class="demo-trace" x="200" y="175" text-anchor="middle" font-size="165">అ</text>
-        </svg>
-      </div>
+<script>
+const letters = [
+  "అ","ఆ","ఇ","ఈ","ఉ","ఊ","ఋ","ౠ","ఎ","ఏ","ఐ","ఒ","ఓ","ఔ","అం","అః",
+  "క","ఖ","గ","ఘ","ఙ","చ","ఛ","జ","ఝ","ఞ",
+  "ట","ఠ","డ","ఢ","ణ","త","థ","ద","ధ","న",
+  "ప","ఫ","బ","భ","మ","య","ర","ల","వ",
+  "శ","ష","స","హ","ళ","క్ష","ఱ"
+];
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">✏️ మీ సాధన (Practice)</div>
-          <button class="btn btn-outline btn-sm" id="clearTraceBtn">🧹 తుడిచివేయి</button>
-        </div>
-        <svg id="practiceSvg" class="trace-svg" viewBox="0 0 400 240">
-          <text id="guideLetter" class="guide-text" x="200" y="175" text-anchor="middle" font-size="165">అ</text>
-          <path id="freehandPath" class="user-trace" d=""></path>
-        </svg>
-      </div>
-    </div>
+let current = 0;
+let dragging = false;
+let pathData = "";
 
-    <div style="margin-top:1.5rem; display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
-      <button class="btn btn-outline" id="prevCharBtn">← వెనక అక్షరం</button>
-      <button class="btn" id="nextCharBtn">తర్వాతి అక్షరం →</button>
-    </div>
-  </main>
+const demoLetter = document.getElementById("demoLetter");
+const demoTrace = document.getElementById("demoTrace");
+const guideLetter = document.getElementById("guideLetter");
+const freehandPath = document.getElementById("freehandPath");
+const progress = document.getElementById("progress");
+const message = document.getElementById("message");
+const glider = document.getElementById("glider");
+const practiceSvg = document.getElementById("practiceSvg");
 
-  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
-  <script src="../assets/js/app.js"></script>
-  <script>
-    const letters = [
-      'అ','ఆ','ఇ','ఈ','ఉ','ఊ','ఋ','ఎ','ఏ','ఐ','ఒ','ఓ','ఔ',
-      'క','ఖ','గ','ఘ','ఙ','చ','ఛ','జ','ఝ','ఞ','ట','ఠ','డ','ఢ','ణ',
-      'త','థ','ద','ధ','న','ప','ఫ','బ','భ','మ','య','ర','ల','వ','శ','ష','స','హ','ళ','క్ష','ఱ'
-    ];
-    let idx = 0, demoAnim = null, drawing = false, pathData = '';
+function loadLetter() {
+  const letter = letters[current];
+  demoLetter.textContent = letter;
+  demoTrace.textContent = letter;
+  guideLetter.textContent = letter;
+  resetPractice();
+  progress.textContent = `అక్షరం ${current + 1} / ${letters.length} : ${letter}`;
+}
 
-    function playDemo() {
-      const trace = document.getElementById('demoTrace');
-      const len = 900;
-      trace.style.strokeDasharray = len;
-      trace.style.strokeDashoffset = len;
-      if (demoAnim) cancelAnimationFrame(demoAnim);
+function nextLetter() {
+  current = (current + 1) % letters.length;
+  loadLetter();
+}
 
-      let offset = len;
-      function step() {
-        offset -= 14;
-        if (offset <= 0) { trace.style.strokeDashoffset = 0; return; }
-        trace.style.strokeDashoffset = offset;
-        demoAnim = requestAnimationFrame(step);
-      }
-      demoAnim = requestAnimationFrame(step);
-    }
+function prevLetter() {
+  current = (current - 1 + letters.length) % letters.length;
+  loadLetter();
+}
 
-    function updateLetter() {
-      const ch = letters[idx];
-      document.getElementById('progress').textContent = `అక్షరం: ${ch} (${idx + 1} / ${letters.length})`;
-      document.getElementById('demoLetter').textContent = ch;
-      document.getElementById('demoTrace').textContent = ch;
-      document.getElementById('guideLetter').textContent = ch;
-      pathData = '';
-      document.getElementById('freehandPath').setAttribute('d', '');
-      playDemo();
-    }
+function resetPractice() {
+  pathData = "";
+  freehandPath.setAttribute("d", "");
+  glider.setAttribute("cx", "-20");
+  glider.setAttribute("cy", "-20");
+  message.textContent = "";
+}
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const svg = document.getElementById('practiceSvg');
-      const pathEl = document.getElementById('freehandPath');
+function getPt(e) {
+  const rect = practiceSvg.getBoundingClientRect();
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: ((cx - rect.left) / rect.width) * 400,
+    y: ((cy - rect.top) / rect.height) * 260
+  };
+}
 
-      function getPt(e) {
-        const rect = svg.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: ((clientX - rect.left) / rect.width) * 400,
-          y: ((clientY - rect.top) / rect.height) * 240
-        };
-      }
+function startDraw(e) {
+  e.preventDefault();
+  dragging = true;
+  const p = getPt(e);
+  pathData += ` M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+  freehandPath.setAttribute("d", pathData);
+  glider.setAttribute("cx", p.x.toFixed(1));
+  glider.setAttribute("cy", p.y.toFixed(1));
+}
 
-      function startDraw(e) {
-        e.preventDefault();
-        drawing = true;
-        const p = getPt(e);
-        pathData += ` M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-        pathEl.setAttribute('d', pathData);
-      }
+function moveDraw(e) {
+  if (!dragging) return;
+  e.preventDefault();
+  const p = getPt(e);
+  pathData += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+  freehandPath.setAttribute("d", pathData);
+  glider.setAttribute("cx", p.x.toFixed(1));
+  glider.setAttribute("cy", p.y.toFixed(1));
+  message.textContent = "బాగుంది! (Well done!)";
+}
 
-      function moveDraw(e) {
-        if (!drawing) return;
-        e.preventDefault();
-        const p = getPt(e);
-        pathData += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-        pathEl.setAttribute('d', pathData);
-      }
+function endDraw() { dragging = false; }
 
-      function endDraw() { drawing = false; }
+practiceSvg.addEventListener("mousedown", startDraw);
+practiceSvg.addEventListener("mousemove", moveDraw);
+window.addEventListener("mouseup", endDraw);
+practiceSvg.addEventListener("touchstart", startDraw, { passive: false });
+practiceSvg.addEventListener("touchmove", moveDraw, { passive: false });
+window.addEventListener("touchend", endDraw);
 
-      svg.addEventListener('mousedown', startDraw);
-      svg.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-      svg.addEventListener('touchstart', startDraw, { passive: false });
-      svg.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', endDraw);
-
-      document.getElementById('replayBtn').addEventListener('click', playDemo);
-      document.getElementById('clearTraceBtn').addEventListener('click', () => { pathData = ''; pathEl.setAttribute('d', ''); });
-      document.getElementById('prevCharBtn').addEventListener('click', () => { idx = (idx - 1 + letters.length) % letters.length; updateLetter(); });
-      document.getElementById('nextCharBtn').addEventListener('click', () => { idx = (idx + 1) % letters.length; updateLetter(); });
-
-      updateLetter();
-    });
-  </script>
+loadLetter();
+</script>
 </body>
 </html>

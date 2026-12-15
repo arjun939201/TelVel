@@ -3,47 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>మేలిమి తెలుగు జక్కం (Grammar) — తెలుగు తెల్లడి</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>మేలిమి తెలుగు జక్కం (Grammar)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      padding: 10px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #0078d7;
+      color: white;
+      cursor: pointer;
+    }
+    .btn:hover { background: #005bb5; }
+    .btn.active { background: #004488; font-weight: bold; }
+    .back-btn { background: #444; }
+    .back-btn:hover { background: #222; }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .rule-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+    .rule-card h3 {
+      margin: 0 0 10px;
+      color: #0078d7;
+    }
+    .rule-body {
+      white-space: pre-line;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .source-badge {
+      float: right;
+      font-size: 12px;
+      background: #e8f2fc;
+      color: #0078d7;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    mark {
+      background: #ffe66d;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar">
-  <div class="nav-inner">
-    <a href="../index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
-    <nav class="nav-links">
-      <a href="../index.html">తెల్లడి (Dictionary)</a>
-      <a href="articles.html">వ్యాసాలు &amp; వాకువలు</a>
-      <a href="grammar.html" class="active">జక్కం (Grammar)</a>
-      <a href="collections.html">మాటలమూట</a>
-      <a href="script.html">అక్షర సాధన</a>
-      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
-    </nav>
-  </div>
-</header>
-
-  <main class="container">
-    <section class="hero" style="padding-bottom:1.25rem;">
-      <h1>⚙️ మేలిమి తెలుగు జక్కం (వ్యాకరణం)</h1>
-      <p>సమాస నియమాలు, మునుజేర్పులు (Prefixes), వెనుజేర్పులు (Suffixes) మరియు సాంప్రదాయ తెలుగు నుడికట్టు సూత్రాలు.</p>
-
-      <div class="search-wrap">
-        <input type="text" id="gramSearch" placeholder="వ్యాకరణ నియమం లేదా ప్రత్యయం వెతకండి (ఉదా: -కాను, -ఓజ, అక-, నుడిపాయలు)...">
+  <div class="container">
+    <div class="header-bar">
+      <button class="btn back-btn" onclick="window.location.href='../index.html'">← ముంగిలి</button>
+      <h2 style="margin:0;">⚙️ మేలిమి తెలుగు జక్కం (వ్యాకరణం)</h2>
+      <div>
+        <button class="btn active" data-src="ALL">అన్నీ</button>
+        <button class="btn" data-src="mtgram">మేలిమి జక్కం</button>
+        <button class="btn" data-src="grammar">నుడికట్టు</button>
       </div>
+    </div>
 
-      <div class="chips" id="gramFilter">
-        <button class="chip active" data-src="ALL">అన్ని సూత్రాలు</button>
-        <button class="chip" data-src="mtgram">మేలిమి జక్కం (Word-Building)</button>
-        <button class="chip" data-src="grammar">నుడికట్టు (Traditional Grammar)</button>
-      </div>
-    </section>
+    <input type="text" id="gramSearch" class="search-input" placeholder="వ్యాకరణ నియమం లేదా ప్రత్యయం వెతకండి (ఉదా: -కాను, -ఓజ, అక-, నుడిపాయలు)...">
 
     <div id="grammarList">తెస్తున్నా...</div>
-  </main>
+  </div>
 
-  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
   <script src="../assets/js/app.js"></script>
   <script>
-    let allSections = [], activeSrc = 'ALL';
+    let allSections = [];
+    let activeSrc = 'ALL';
 
     function renderGrammar() {
       const q = document.getElementById('gramSearch').value.trim();
@@ -56,18 +110,17 @@
       });
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="card">ఈ శోధనకు సరిపోయే వ్యాకరణ నియమాలు దొరకలేదు.</div>`;
+        box.innerHTML = `<div class="rule-card">ఈ శోధనకు సరిపోయే వ్యాకరణ నియమాలు దొరకలేదు.</div>`;
         return;
       }
 
       box.innerHTML = filtered.map(s => `
-        <div class="rule-block">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
-            <h3 style="margin:0;">${TelVel.highlight(s.title, q)}</h3>
-            <span class="badge badge-accent">${TelVel.esc(s.source)}</span>
-          </div>
-          <div class="rule-content">${TelVel.highlight(s.body, q)}</div>
-        </div>`).join('');
+        <div class="rule-card">
+          <span class="source-badge">${TelVel.esc(s.source)}</span>
+          <h3>${TelVel.highlight(s.title, q)}</h3>
+          <div class="rule-body">${TelVel.highlight(s.body, q)}</div>
+        </div>
+      `).join('');
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -83,9 +136,9 @@
 
       renderGrammar();
       document.getElementById('gramSearch').addEventListener('input', renderGrammar);
-      document.querySelectorAll('#gramFilter .chip').forEach(btn => {
+      document.querySelectorAll('.header-bar .btn[data-src]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#gramFilter .chip').forEach(c => c.classList.remove('active'));
+          document.querySelectorAll('.header-bar .btn[data-src]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeSrc = btn.dataset.src;
           renderGrammar();

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>పలుకు వింగడాలు - Categories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #222; margin-bottom: 20px; }
+
+    select, input[type="text"], button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin: 8px;
+    }
+
+    input[type="text"] { width: 60%; max-width: 420px; }
+
+    #contentBox {
+      width: 90%;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+      text-align: left;
+      display: none;
+      white-space: pre-line;
+      line-height: 1.7;
+      min-height: 150px;
+    }
+
+    .main-btn {
+      margin-top: 10px;
+      padding: 12px 20px;
+      font-size: 18px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .main-btn:hover { background: #1e7e34; }
+    .highlight { background: yellow; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📚 పలుకు వింగడాలు</h1>
+  <button class="main-btn" onclick="window.location.href='../index.html'">← ముంగిలి</button>
+  <br>
+
+  <!-- Dropdown -->
+  <select id="categorySelect" onchange="openFile(this.value)">
+    <option value="">-- వింగడాన్ని ఎంచుకోండి --</option>
+    <option value="../data/grammar/noun.txt">పేరుక (Noun)</option>
+    <option value="../data/grammar/pronoun.txt">మరుపేరుక (Pronoun)</option>
+    <option value="../data/grammar/verb.txt">చైవులు (Verb)</option>
+    <option value="../data/grammar/adjective.txt">తనారాలు (Adjective)</option>
+    <option value="../data/grammar/adverb.txt">చేరణులు (Adverb)</option>
+    <option value="../data/grammar/synonyms.txt">సాటిమాటలు (Synonyms)</option>
+    <option value="../data/grammar/antonyms.txt">సాటికానిమాటలు (Antonyms)</option>
+    <option value="../data/grammar/idioms.txt">జాతీయాలు (Idioms)</option>
+    <option value="../data/grammar/proverbs.txt">సామెతలు (Proverbs)</option>
+    <option value="../data/grammar/phrasal_verbs.txt">పొట్టిపలుకులు (Phrasal Verbs)</option>
+    <option value="../data/grammar/homonyms.txt">నెఱమాటలు (Homonyms)</option>
+    <option value="../data/grammar/interjections.txt">ఉలికుమాటలు (Interjections)</option>
+    <option value="../data/grammar/conjunctions.txt">కలుపుమాటలు (Conjunctions)</option>
+    <option value="../data/grammar/prepositions.txt">చేరుమాటలు (Prepositions)</option>
+    <option value="../data/grammar/quantifiers.txt">కొలతమాటలు (Quantifiers)</option>
+    <option value="../data/grammar/derivatives.txt">పుట్టుమాటలు (Derivatives)</option>
+    <option value="../data/grammar/neologisms.txt">కొత్తమాటకట్లు (Neologisms)</option>
+    <option value="../data/texts/numbers.txt">అంకెలు (Numbers)</option>
+    <option value="../data/texts/list.txt">తెలుగుబల్కులు (Word Patterns)</option>
+    <option value="../data/texts/special_collections.txt">ప్రత్యేక సేకరణలు (నెలలు, వారాలు, కార్తులు)</option>
+    <option value="../data/dictionary.txt">తెల్లడి (Dictionary)</option>
+    <option value="../data/dictionary2.txt">పెను తెల్లడి (Dictionary 2)</option>
+  </select>
+
+  <!-- Search Box -->
+  <div id="searchArea" style="display:none;">
+    <input type="text" id="searchBox" placeholder="🔍 ఇందులో వెతకండి..." oninput="searchContent()">
+    <button onclick="searchContent()">వెతుకు</button>
+  </div>
+
+  <!-- File Content -->
+  <div id="contentBox">కనికరించి వింగడం ఎంచుకోండి.</div>
+
+  <script>
+    let currentText = "";
+
+    async function openFile(file) {
+      if (!file) return;
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error("Not found");
+        currentText = await res.text();
+        document.getElementById("contentBox").innerText = currentText;
+        document.getElementById("contentBox").style.display = "block";
+        document.getElementById("searchArea").style.display = "block";
+      } catch {
+        document.getElementById("contentBox").innerText = "❌ Error loading " + file;
+        document.getElementById("contentBox").style.display = "block";
+      }
+    }
+
+    function searchContent() {
+      const query = document.getElementById("searchBox").value.trim();
+      const box = document.getElementById("contentBox");
+      if (!query) {
+        box.innerText = currentText;
+        return;
+      }
+      const escaped = query.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+      const regex = new RegExp(escaped, "gi");
+      const safe = currentText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      box.innerHTML = safe.replace(regex, match => `<span class="highlight">${match}</span>`);
+    }
+  </script>
+</body>
+</html>
