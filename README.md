@@ -1,30 +1,36 @@
-# తెలుగు తెల్లడి (TelVel)
+# తెలుగు తెల్లడి (TelVel) — Melimi Telugu Dictionary, Grammar & Corpus
 
-A lightweight static web application for **Melimi Telugu (మేలిమి తెలుగు)** — featuring dictionary search, articles & stories, grammar rules, word categories, and Telugu script tracing.
+A lightweight static web application and structured linguistic repository for **Melimi Telugu (మేలిమి తెలుగు)**.
 
-## Folder Structure
+## Repository Structure
 
 ```text
 TelVel/
-├── index.html                    # Main Dictionary Search & Explorer
-├── pages/
-│   ├── read.html                 # Articles, News Analyses, Etymology & Stories Reader
-│   ├── grammar.html              # Melimi Telugu Word-Building & Traditional Grammar
-│   ├── category.html             # Parts-of-Speech & Word Collections Explorer
-│   ├── vocabulary.html           # Thematic Telugu Names & Lists
-│   └── script.html               # Interactive Telugu Alphabet Tracing
+├── index.html                        # Main Dictionary Search & Discovery Page
+├── README.md                         # Project Documentation
 ├── assets/
-│   └── js/app.js                 # Unified Data Loader, Corpus Parser & Search Engine
+│   └── js/app.js                     # Unified Data Loader, Corpus Parser & Search Engine
+├── pages/
+│   ├── read.html                     # Articles, News Analyses, Etymology & Stories Reader
+│   ├── grammar.html                  # Melimi Telugu Word-Building & Traditional Grammar
+│   ├── category.html                 # Parts-of-Speech & Domain Glossary Explorer
+│   ├── vocabulary.html               # Thematic Telugu Names & Cultural Lists
+│   └── script.html                   # Interactive Telugu Alphabet Tracing Practice
 └── data/
-    ├── corpus/
-    │   ├── mtposts.txt           # Upload your full `mtposts.txt` here
-    │   └── mtgram.txt            # Upload your full `mtgram.txt` here
-    ├── dictionary.txt
-    ├── dictionary2.txt
-    ├── vocabulary_structured.txt
-    ├── grammar/                  # Categorized grammar & POS `.txt` files
-    └── texts/                    # Stories, quotes, Sanskrit comparisons & collections
+    ├── corpus/                       # Organized, categorized & machine-readable linguistic corpus
+    │   ├── 01_lexicon/
+    │   ├── 02_domain_glossaries/
+    │   ├── 03_grammar_and_morphology/
+    │   ├── 04_parts_of_speech/
+    │   ├── 05_idioms_proverbs_and_phrases/
+    │   ├── 06_articles_and_news/
+    │   ├── 07_stories_and_creative/
+    │   ├── 08_etymology_and_comparative/
+    │   ├── 09_cultural_and_thematic_lists/
+    │   └── 10_master_datasets/       # Master JSON & CSV dictionary (3,256 entries)
+    └── raw-data/                     # Unmodified original source files (mtposts.txt, mtgram.txt, etc.)
 ```
 
-## Uploading `mtposts.txt` and `mtgram.txt`
-Replace the placeholder files inside `data/corpus/` (`data/corpus/mtposts.txt` and `data/corpus/mtgram.txt`) with your full files using the exact same filenames. The site will automatically parse and display all vocabulary entries, essays, inline glossaries, and grammar rules.
+## GitHub Pages Deployment
+1. Extract and upload `index.html`, `README.md`, `assets/`, `pages/`, and `data/` to your repository root (you can remove any old root-level `mtposts.txt` or `mtgram.txt` duplicates since they now live cleanly inside `data/raw-data/`).
+2. Enable GitHub Pages under **Settings → Pages → Deploy from branch (`main` / root)**.
