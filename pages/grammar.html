@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>మేలిమి తెలుగు జక్కం (Grammar) — తెలుగు తెల్లడి</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">తెల్లడి (Dictionary)</a>
+      <a href="articles.html">వ్యాసాలు &amp; వాకువలు</a>
+      <a href="grammar.html" class="active">జక్కం (Grammar)</a>
+      <a href="collections.html">మాటలమూట</a>
+      <a href="script.html">అక్షర సాధన</a>
+      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
+    </nav>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom:1.25rem;">
+      <h1>⚙️ మేలిమి తెలుగు జక్కం (వ్యాకరణం)</h1>
+      <p>సమాస నియమాలు, మునుజేర్పులు (Prefixes), వెనుజేర్పులు (Suffixes) మరియు సాంప్రదాయ తెలుగు నుడికట్టు సూత్రాలు.</p>
+
+      <div class="search-wrap">
+        <input type="text" id="gramSearch" placeholder="వ్యాకరణ నియమం లేదా ప్రత్యయం వెతకండి (ఉదా: -కాను, -ఓజ, అక-, నుడిపాయలు)...">
+      </div>
+
+      <div class="chips" id="gramFilter">
+        <button class="chip active" data-src="ALL">అన్ని సూత్రాలు</button>
+        <button class="chip" data-src="mtgram">మేలిమి జక్కం (Word-Building)</button>
+        <button class="chip" data-src="grammar">నుడికట్టు (Traditional Grammar)</button>
+      </div>
+    </section>
+
+    <div id="grammarList">తెస్తున్నా...</div>
+  </main>
+
+  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let allSections = [], activeSrc = 'ALL';
+
+    function renderGrammar() {
+      const q = document.getElementById('gramSearch').value.trim();
+      const ql = q.toLowerCase();
+      const box = document.getElementById('grammarList');
+
+      const filtered = allSections.filter(s => {
+        if (activeSrc !== 'ALL' && s.key !== activeSrc) return false;
+        return !ql || s.title.toLowerCase().includes(ql) || s.body.toLowerCase().includes(ql);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="card">ఈ శోధనకు సరిపోయే వ్యాకరణ నియమాలు దొరకలేదు.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(s => `
+        <div class="rule-block">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <h3 style="margin:0;">${TelVel.highlight(s.title, q)}</h3>
+            <span class="badge badge-accent">${TelVel.esc(s.source)}</span>
+          </div>
+          <div class="rule-content">${TelVel.highlight(s.body, q)}</div>
+        </div>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const [mtGramRaw, tradGramRaw] = await Promise.all([
+        TelVel.fetchText('data/corpus/mtgram.txt'),
+        TelVel.fetchText('data/grammar/grammar.txt')
+      ]);
+
+      allSections = [
+        ...TelVel.parseGrammarSections(mtGramRaw, 'మేలిమి జక్కం').map(x => ({ ...x, key: 'mtgram' })),
+        ...TelVel.parseGrammarSections(tradGramRaw, 'సాంప్రదాయ నుడికట్టు').map(x => ({ ...x, key: 'grammar' }))
+      ];
+
+      renderGrammar();
+      document.getElementById('gramSearch').addEventListener('input', renderGrammar);
+      document.querySelectorAll('#gramFilter .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#gramFilter .chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          activeSrc = btn.dataset.src;
+          renderGrammar();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

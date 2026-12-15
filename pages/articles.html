@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>వ్యాసాలు &amp; వాకువలు — తెలుగు తెల్లడి</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">తెల్లడి (Dictionary)</a>
+      <a href="articles.html" class="active">వ్యాసాలు &amp; వాకువలు</a>
+      <a href="grammar.html">జక్కం (Grammar)</a>
+      <a href="collections.html">మాటలమూట</a>
+      <a href="script.html">అక్షర సాధన</a>
+      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
+    </nav>
+  </div>
+</header>
+
+  <main class="container">
+    <div id="listView">
+      <section class="hero" style="padding-bottom:1.25rem;">
+        <h1>📖 వ్యాసాలు, వార్తలు &amp; వాకువలు</h1>
+        <p>మేలిమి తెలుగులో వ్రాసిన ఇందీవలి వ్యాసాలు, లోక వార్తలు, నుడి పరిశోధనలు మరియు కథలు — పదాల అర్థాల పట్టికతో.</p>
+
+        <div class="search-wrap">
+          <input type="text" id="artSearch" placeholder="వ్యాసం శీర్షిక లేదా విషయంతో వెతకండి...">
+        </div>
+
+        <div class="chips" id="tagChips">
+          <button class="chip active" data-tag="ALL">అన్నీ</button>
+        </div>
+      </section>
+
+      <div id="articlesGrid" class="grid-3">తెస్తున్నా...</div>
+    </div>
+
+    <div id="readerView" style="display:none;">
+      <div class="reader-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <button class="btn btn-outline btn-sm" id="backToListBtn">← అన్ని వ్యాసాలకు తిరిగి వెళ్ళండి</button>
+          <span class="badge badge-accent" id="readerTag"></span>
+        </div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <div class="reader-body" id="readerBody"></div>
+        <div class="glossary-box" id="readerGlossary" style="display:none;">
+          <h4>📚 ఈ వ్యాసంలోని మేలిమి మాటల అర్థాలు (Glossary)</h4>
+          <div id="glossaryText"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let allArticles = [], selectedTag = 'ALL';
+
+    function openArticle(art) {
+      document.getElementById('listView').style.display = 'none';
+      document.getElementById('readerView').style.display = 'block';
+      document.getElementById('readerTag').textContent = art.tag;
+      document.getElementById('readerTitle').textContent = art.title;
+      document.getElementById('readerBody').textContent = art.body;
+
+      const gBox = document.getElementById('readerGlossary');
+      if (art.glossary) {
+        gBox.style.display = 'block';
+        document.getElementById('glossaryText').textContent = art.glossary;
+      } else {
+        gBox.style.display = 'none';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('artSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('articlesGrid');
+      const filtered = allArticles.filter(a => {
+        if (selectedTag !== 'ALL' && a.tag !== selectedTag) return false;
+        return !q || a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card">ఈ విభాగంలో వ్యాసాలు దొరకలేదు.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="article-card" data-id="${TelVel.esc(a.id)}">
+          <div>
+            <span class="badge badge-accent">${TelVel.esc(a.tag)}</span>
+            <h3 style="margin-top:0.55rem;">${TelVel.esc(a.title)}</h3>
+            <p class="article-excerpt" style="margin-top:0.45rem;">${TelVel.esc(a.body)}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+            <span>${a.glossary ? '📚 అర్థాల పట్టిక ఉంది' : TelVel.esc(a.source)}</span>
+            <span style="color:var(--primary); font-weight:600;">చదవండి →</span>
+          </div>
+        </article>`).join('');
+
+      grid.querySelectorAll('.article-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const found = allArticles.find(x => x.id === card.dataset.id);
+          if (found) openArticle(found);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      allArticles = await TelVel.loadAllArticles();
+      const tags = [...new Set(allArticles.map(a => a.tag))];
+      const chipWrap = document.getElementById('tagChips');
+      tags.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'chip';
+        b.dataset.tag = t;
+        b.textContent = t;
+        chipWrap.appendChild(b);
+      });
+
+      chipWrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chipWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          selectedTag = btn.dataset.tag;
+          renderGrid();
+        });
+      });
+
+      document.getElementById('artSearch').addEventListener('input', renderGrid);
+      document.getElementById('backToListBtn').addEventListener('click', () => {
+        document.getElementById('readerView').style.display = 'none';
+        document.getElementById('listView').style.display = 'block';
+      });
+
+      const targetId = new URLSearchParams(window.location.search).get('id');
+      if (targetId) {
+        const match = allArticles.find(a => a.id === targetId);
+        if (match) { openArticle(match); return; }
+      }
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

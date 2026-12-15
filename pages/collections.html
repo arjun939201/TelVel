@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>మాటలమూట (Categories) — తెలుగు తెల్లడి</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">📖 తెలుగు తెల్లడి <span class="brand-badge">TelVel</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">తెల్లడి (Dictionary)</a>
+      <a href="articles.html">వ్యాసాలు &amp; వాకువలు</a>
+      <a href="grammar.html">జక్కం (Grammar)</a>
+      <a href="collections.html" class="active">మాటలమూట</a>
+      <a href="script.html">అక్షర సాధన</a>
+      <button id="themeToggle" class="theme-btn" onclick="TelVel.toggleTheme()" title="Toggle Theme">🌙 చీకటి</button>
+    </nav>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom:1.25rem;">
+      <h1>🗂️ మాటలమూట &amp; ప్రత్యేక సేకరణలు</h1>
+      <p>వ్యాకరణ విభాగాల వారీగా పదాలు మరియు తెలుగు వారాలు, నెలలు, కాలాలు, ప్రకృతి, రంగుల పేర్ల సేకరణ.</p>
+
+      <div class="search-wrap" style="max-width:820px;">
+        <select id="catSelect" style="border:none; background:var(--surface-alt); color:var(--text); padding:0.65rem 0.9rem; border-radius:10px; font-family:inherit; font-size:1rem; font-weight:600; outline:none;">
+          <optgroup label="వ్యాకరణ విభాగాలు (Parts of Speech)">
+            <option value="data/grammar/noun.txt">పేరుకలు (Nouns)</option>
+            <option value="data/grammar/pronoun.txt">మఱుపేరుకలు (Pronouns)</option>
+            <option value="data/grammar/verb.txt">చైవులు (Verbs)</option>
+            <option value="data/grammar/adjective.txt">తనారాలు (Adjectives)</option>
+            <option value="data/grammar/adverb.txt">చేరణులు (Adverbs)</option>
+            <option value="data/grammar/synonyms.txt">సాటిమాటలు (Synonyms)</option>
+            <option value="data/grammar/antonyms.txt">సాటెదిరి మాటలు (Antonyms)</option>
+            <option value="data/grammar/idioms.txt">జాతీయాలు (Idioms)</option>
+            <option value="data/grammar/proverbs.txt">సామెతలు (Proverbs)</option>
+            <option value="data/grammar/phrasal_verbs.txt">పొట్టిపలుకులు (Phrasal Verbs)</option>
+            <option value="data/grammar/derivatives.txt">పుట్టుమాటలు (Derivatives)</option>
+            <option value="data/grammar/neologisms.txt">కొత్తమాటకట్లు (Neologisms)</option>
+            <option value="data/grammar/homonyms.txt">నెఱమాటలు (Homonyms)</option>
+            <option value="data/grammar/conjunctions.txt">కలుపుమాటలు (Conjunctions)</option>
+            <option value="data/grammar/prepositions.txt">చేరుమాటలు (Prepositions)</option>
+            <option value="data/grammar/quantifiers.txt">కొలతమాటలు (Quantifiers)</option>
+            <option value="data/grammar/interjections.txt">ఉలికుమాటలు (Interjections)</option>
+          </optgroup>
+          <optgroup label="ప్రత్యేక సేకరణలు (Special Collections)">
+            <option value="data/texts/special_collections.txt">తెలుగు నెలలు, వారాలు, కాలాలు &amp; పేర్లు</option>
+            <option value="data/texts/list.txt">తెలుగుబల్కులు (Word Patterns)</option>
+            <option value="data/texts/numbers.txt">అంకెలు (Numbers)</option>
+          </optgroup>
+        </select>
+        <input type="text" id="catFilterInput" placeholder="ఈ విభాగంలో వెతకండి...">
+      </div>
+    </section>
+
+    <div class="card" style="max-width:860px; margin:0 auto;">
+      <div class="card-header">
+        <div class="card-title" id="catTitle">పేరుకలు (Nouns)</div>
+        <span class="badge badge-accent" id="catCount"></span>
+      </div>
+      <div id="catBody" style="white-space:pre-line; font-size:1.06rem; line-height:1.85;">తెస్తున్నా...</div>
+    </div>
+  </main>
+
+  <footer>మేలిమి తెలుగు (Melimi Telugu) — స్వచ్ఛమైన తెలుగు మాటలు, వ్యాసాలు, వ్యాకరణ జక్కం &amp; డిజిటల్ తెల్లడి.</footer>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let currentRaw = '';
+
+    function renderCategory() {
+      const q = document.getElementById('catFilterInput').value.trim();
+      const bodyEl = document.getElementById('catBody');
+      const countEl = document.getElementById('catCount');
+
+      const lines = currentRaw.split(/?
+/).filter(l => l.trim().length > 0);
+      const filtered = q ? lines.filter(l => l.toLowerCase().includes(q.toLowerCase())) : lines;
+
+      countEl.textContent = `${filtered.length} వరుసలు`;
+      if (!filtered.length) {
+        bodyEl.innerHTML = `<span style="color:var(--text-muted);">ఈ విభాగంలో సరిపోయే పదాలు లేవు.</span>`;
+        return;
+      }
+      bodyEl.innerHTML = filtered.map(l => TelVel.highlight(l, q)).join('
+');
+    }
+
+    async function loadSelectedCategory() {
+      const sel = document.getElementById('catSelect');
+      document.getElementById('catTitle').textContent = sel.options[sel.selectedIndex].text;
+      document.getElementById('catBody').textContent = 'తెస్తున్నా...';
+      currentRaw = await TelVel.fetchText(sel.value);
+      renderCategory();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSelectedCategory();
+      document.getElementById('catSelect').addEventListener('change', loadSelectedCategory);
+      document.getElementById('catFilterInput').addEventListener('input', renderCategory);
+    });
+  </script>
+</body>
+</html>

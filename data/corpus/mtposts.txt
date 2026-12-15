@@ -1,0 +1,21 @@
+# మేలిమి తెలుగు పొందులు (Melimi Telugu Posts, Essays & Core Lexicon)
+# Replace this file with your full `mtposts.txt` on GitHub!
+
+నిర్వల్కు (Definition) :
+నేర్వడం, కతించడం, చిక్కువిడుపు, తాఁజూడడం, నేటుచేయడం వంటి రెంచ తెలివి తౌలపనులను ఎంచుపారు అమరాలు చేయకావలిసిన అలవిని ఏలితెలివి అంటారు.
+*(ఏలితెలివి = Artificial Intelligence; రెంచ తెలివి = Human intelligence; ఎంచుపారు అమరాలు = Computational systems; అలవి = Ability)*
+
+---
+
+1. Core Vocabulary (తొల్తాప మరియు ఇందీవలి మాటోలి)
+
+• ఏలితెలివి = కృత్రిమ మేధస్సు (Artificial Intelligence - AI)
+• తమూవల = అంతర్జాలం (Internet)
+• నెంతాది = సాఫ్ట్‌వేర్ (Software)
+• బిసెర్మి = సాంకేతికత (Technology)
+• ఒలవు = ప్రపంచం (World)
+• సీమ = దేశం (Country)
+• దొరతనం = ప్రభుత్వం (Government)
+• ఎంచుమర = కంప్యూటర్ (Computer)
+• చేవీనం = సెల్‌ఫోన్ / మొబైల్ (Mobile phone)
+• తెల్లడి = నిఘంటువు (Dictionary)
