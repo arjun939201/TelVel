@@ -1,0 +1,32 @@
+# Noun Suffixes and Vocabulary
+
+action/process : దల, మారం, కానికం/గారం, అరం, అమి, ట/డం/టం, ము
+Eg : కాపుదల, పనిమారం, త్రోవగారం, తెగువరం, చేయమి, చేయుట/టం/డం, అద్దము
+Protection, activity, guidance, adventure, non-doing, doing, mirror
+
+state/condition : తనం, మాలిక, వానికం, కువ, లేమి
+Eg : మంచితనం, కడమాలిక, మైవానికం, నిక్కువ, ఓర్పులేమి
+goodness, endlessness, physicality, reality, Lack of patience
+
+Human/non-Human: వాను, ఇ, కత్తె, కాను, అరి, మారి, ఏలు, ఇఁడి
+Eg : పనివాను, ఊబి, అందగత్తె, విల్లుకాను, తెగువరి, పనిమారి, తండేలు, వాలిఁడి
+worker, Mud, pretty girl, Archer, Adventurer, active person, captain/leader, ape
+
+Idea/abstract thing:  కం, ఇక, రికము, గం, ఆది, ఓజ, కోలు, బడి
+Eg : పంపకం, కోరిక, చుట్టరికము, పరిగం, బారాది, తలపోజ, వాకోలు, పెట్టుబడి
+Dispatch, desire, relationship, community, అనేకం, mindset, speech
+
+system/institution : ఓరు, అమరం
+లెంకోరు, నెఱపోరు, పాటియోరు, నెసరమరం, నెఱపకమరం 
+Military, administrative system, judicial system, solar system, operating system
+
+Tools/instrument :  అలి, ఎన, ఎట, ఎడ, ఎల, మర, మూటు
+కొలువలి, వంతెన, తప్పెట, పట్టెడ, కుంచెల, ఎంచుమర, పనిమూటు
+religion, Bridge, musical drum, container, computer, work tool.
+
+Group/sequence : గం, ఆది, ఓలి
+పరిగం, వ్రాయాది, మాటోలి, 
+community, literature, vocabulary
+
+sound based : ఉ → అ, చు → పు, చు → త
+కట్టు -> కట్ట, ప్రేలు -> ప్రేల, నడవు -> నడవ, ఎండు -> ఎండ, తలచు → తలపు, నడచు → నడత

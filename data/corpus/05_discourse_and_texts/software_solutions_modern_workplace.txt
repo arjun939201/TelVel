@@ -1,0 +1,6 @@
+నెంతాది విడఁదెంపులు (Software Solutions) :
+
+ఒక దొరతనపు కెల్సమిలిలో కొలవరులు ఆంకులను సైపఱచి నెఱపరికి కయించాలి. ప్రానోౙటిగా మైవాను మారుకలను మోసుకుంటూ కయించేవారు. కానీ నెంతాది ఠవణాలు కొలవరులకు కూర్చున్నచోటు నుండే నెఱపరికి ఆంకులను కయింపాదు చేస్తాయి. In a government office, employees must prepare documents and submit them to their manager. Traditionally, they used to carry physical copies in person to submit them. However, software applications make documents submittable to the manager right from the employees' seats..
+
+
+(నెంతాది విడఁదెంపులు = Software solutions; దొరతనం = Government; కెల్సమిలి = Office; కొలవరి = Employee; ఆంకు = Document; సైపఱచు = Prepare; నెఱపరి = Manager/Officer; కయించు = Submit; ప్రానోౙటిగా = Traditionally; మైవాను మారుకలు = Physical copies; నెంతాది ఠవణాలు = Software applications; కూర్చున్నచోటు నుండే = Right from their seats; కయింపాదు = Submittable)
