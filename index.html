@@ -16,29 +16,32 @@
     }
     h1 { color: #333; margin-bottom: 16px; }
 
-    /* Search Section */
+    /* Clean Search Section */
     .search-box {
       width: 90%;
       max-width: 650px;
-      text-align: center;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
       margin-bottom: 10px;
     }
     input[type="text"] {
-      width: 70%;
-      padding: 10px;
+      flex: 1;
+      padding: 11px 12px;
       font-size: 16px;
       border: 1px solid #ccc;
-      border-radius: 5px;
+      border-radius: 6px;
       box-sizing: border-box;
     }
     button {
-      padding: 10px 15px;
+      padding: 10px 16px;
       font-size: 16px;
       cursor: pointer;
       background: orange;
       color: #fff;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
     button:hover { background: #0056b3; }
 
@@ -46,12 +49,18 @@
       width: 90%;
       max-width: 650px;
       display: flex;
-      justify-content: center;
-      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
       font-size: 14px;
       color: #444;
+    }
+    .scope-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .filter-row label {
       cursor: pointer;
@@ -59,31 +68,14 @@
       align-items: center;
       gap: 4px;
     }
-
-    /* Linguistic Element Pills */
-    .element-bar {
-      width: 90%;
-      max-width: 650px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-    .el-chip {
-      padding: 6px 11px;
-      font-size: 13px;
+    .element-select {
+      padding: 7px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
       background: #fff;
       color: #333;
-      border: 1px solid #ccc;
-      border-radius: 16px;
       cursor: pointer;
-    }
-    .el-chip.active {
-      background: #6c63ff;
-      color: #fff;
-      border-color: #6c63ff;
-      font-weight: bold;
     }
 
     .button-row {
@@ -206,40 +198,41 @@
 <body>
   <h1>📖 తెలుగు తెల్లడి</h1>
 
-  <!-- Search -->
+  <!-- Clean Top Search -->
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="పదం, అర్థం లేదా ప్రత్యయం వెతకండి..." autocomplete="off">
     <button onclick="searchWord()">వెతుకు</button>
   </div>
 
+  <!-- Compact Filter Bar (below search, zero button crowd) -->
   <div class="filter-row">
-    <label><input type="radio" name="searchScope" value="all" checked> అన్నీ</label>
-    <label><input type="radio" name="searchScope" value="word"> పదం మాత్రమే</label>
-    <label><input type="radio" name="searchScope" value="affix"> మును/వెనుజేర్పు కల్పనలు</label>
-  </div>
-
-  <!-- Linguistic Elements Filter Bar -->
-  <div class="element-bar" id="elementBar">
-    <button class="el-chip active" data-el="ALL">అన్ని నుడిపాయలు</button>
-    <button class="el-chip" data-el="noun">పేరుకలు (Nouns)</button>
-    <button class="el-chip" data-el="verb">చైవులు (Verbs)</button>
-    <button class="el-chip" data-el="adjective">తనారాలు (Adjectives)</button>
-    <button class="el-chip" data-el="adverb">చేరణులు (Adverbs)</button>
-    <button class="el-chip" data-el="pronoun">మఱుపేరుకలు (Pronouns)</button>
-    <button class="el-chip" data-el="affixal_formation">మాటకట్టు కల్పనలు (Affixal)</button>
-    <button class="el-chip" data-el="semantic_relation">సాటి &amp; సాటెదిరి (Relations)</button>
-    <button class="el-chip" data-el="phrase_idiom">నానుడులు (Phrases/Idioms)</button>
-    <button class="el-chip" data-el="particle">కూరుపులు (Particles)</button>
-    <button class="el-chip" data-el="numeral_quantifier">అంకెలు &amp; కొలతలు</button>
+    <div class="scope-group">
+      <label><input type="radio" name="searchScope" value="all" checked> అన్నీ</label>
+      <label><input type="radio" name="searchScope" value="word"> పదం మాత్రమే</label>
+      <label><input type="radio" name="searchScope" value="affix"> ప్రత్యయ కల్పనలు</label>
+    </div>
+    <select id="elementSelect" class="element-select" aria-label="నుడిపాయ వడపోత">
+      <option value="ALL">నుడిపాయ: అన్నీ (All Elements)</option>
+      <option value="noun">పేరుకలు (Nouns)</option>
+      <option value="verb">చైవులు (Verbs)</option>
+      <option value="adjective">తనారాలు (Adjectives)</option>
+      <option value="adverb">చేరణులు (Adverbs)</option>
+      <option value="pronoun">మఱుపేరుకలు (Pronouns)</option>
+      <option value="affixal_formation">మాటకట్టు కల్పనలు (Affixal)</option>
+      <option value="semantic_relation">సాటి &amp; సాటెదిరి (Relations)</option>
+      <option value="phrase_idiom">నానుడులు (Phrases &amp; Idioms)</option>
+      <option value="particle">కూరుపులు (Particles)</option>
+      <option value="numeral_quantifier">అంకెలు &amp; కొలతలు (Numerals)</option>
+    </select>
   </div>
 
   <!-- Search Result -->
   <div class="result-box">
     <div class="box-title">
-      <span>🔎 నుడిపాయల వెతుకు పంటకాలు</span>
+      <span>🔎 వెతుకు పంటకాలు</span>
       <span id="resultCount" style="font-size:13px; font-weight:normal; color:#666;"></span>
     </div>
-    <div id="searchResult">పదం రాయండి లేదా పైన ఉన్న నుడిపాయను ఎంచుకోండి.</div>
+    <div id="searchResult">పదం రాయండి లేదా నుడిపాయను ఎంచుకోండి.</div>
     <div id="moreBtnWrap" style="text-align:center; margin-top:10px; display:none;">
       <button style="background:#28a745; font-size:14px; padding:7px 14px;" onclick="renderMoreResults()">మరిన్ని చూపు</button>
     </div>
@@ -248,7 +241,7 @@
   <!-- Random Word -->
   <div class="random-box">
     <div class="box-title">
-      <span>🎲 మీకోసం (నుడిపాయ పరిచయం)</span>
+      <span>🎲 మీకోసం</span>
       <span id="wordTotalBadge" style="font-size:12px; font-weight:normal; color:#666;"></span>
     </div>
     <div id="randomWord">తెస్తున్నా...</div>
@@ -269,9 +262,9 @@
   </div>
 
   <div class="button-row">
-    <button class="read-btn" onclick="window.location.href='pages/category.html'">నుడిపాయల కోశం (Linguistic Elements)</button>
-    <button class="read-btn" onclick="window.location.href='pages/grammar.html'">జక్కం &amp; మాటకట్టు (Grammar)</button>
-    <button class="read-btn" onclick="window.location.href='pages/read.html'">చదువు (వ్యాసాలు &amp; వాకువలు)</button>
+    <button class="read-btn" onclick="window.location.href='pages/category.html'">నుడిపాయల కోశం</button>
+    <button class="read-btn" onclick="window.location.href='pages/grammar.html'">జక్కం &amp; మాటకట్టు</button>
+    <button class="read-btn" onclick="window.location.href='pages/read.html'">చదువు</button>
     <button class="read-btn" onclick="window.location.href='pages/script.html'">అక్షర సాధన</button>
   </div>
 
@@ -281,7 +274,6 @@
     let currentMatches = [];
     let renderedCount = 0;
     let currentIndex = 0;
-    let selectedElement = 'ALL';
 
     function formatEntry(entry, query = '') {
       const exHtml = (entry.examples && entry.examples.length)
@@ -328,9 +320,10 @@
       const countEl = document.getElementById("resultCount");
       const moreWrap = document.getElementById("moreBtnWrap");
       const scope = document.querySelector('input[name="searchScope"]:checked').value;
+      const selectedElement = document.getElementById("elementSelect").value;
 
       if (!query && selectedElement === 'ALL' && scope !== 'affix') {
-        resultBox.innerHTML = "పదం రాయండి లేదా పైన ఉన్న నుడిపాయను ఎంచుకోండి.";
+        resultBox.innerHTML = "పదం రాయండి లేదా నుడిపాయను ఎంచుకోండి.";
         countEl.textContent = "";
         moreWrap.style.display = "none";
         return;
@@ -354,7 +347,7 @@
       countEl.textContent = `${currentMatches.length} మాటలు`;
 
       if (currentMatches.length === 0) {
-        resultBox.innerHTML = "❌ ఈ నుడిపాయలో సరిపోయే మాటలు దొరకలేదు.";
+        resultBox.innerHTML = "❌ సరిపోయే మాటలు దొరకలేదు.";
         moreWrap.style.display = "none";
         return;
       }
@@ -420,14 +413,7 @@
       showRandomWord();
       loadVocabulary();
 
-      document.querySelectorAll('#elementBar .el-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#elementBar .el-chip').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedElement = btn.dataset.el;
-          searchWord();
-        });
-      });
+      document.getElementById('elementSelect').addEventListener('change', searchWord);
 
       let timer;
       const input = document.getElementById("searchInput");
