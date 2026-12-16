@@ -1,51 +1,149 @@
 # మఱుపేరుకలు (Pronouns) — 49 entries
 
-అంత = that much {pron.} [మూలపదం (Base Lexeme)]
-అక్కడివాడు = that person (far) {pron.} [అక- (Negation Prefix)]
-అతను = he {pron.} [మూలపదం (Base Lexeme)]
-అది = it {pron.} [మూలపదం (Base Lexeme)]
-అది = that {pron.} [మూలపదం (Base Lexeme)]
-అవి = those {pron.} [మూలపదం (Base Lexeme)]
-ఆతడు = that man {pron.} [మూలపదం (Base Lexeme)]
-ఆమె = she {pron.} [మూలపదం (Base Lexeme)]
-ఇంత = this much {pron.} [మూలపదం (Base Lexeme)]
-ఇకడు = this person (near) {pron.} [మూలపదం (Base Lexeme)]
-ఇతడు = this man {pron.} [మూలపదం (Base Lexeme)]
-ఇది = this {pron.} [మూలపదం (Base Lexeme)]
-ఇవి = these {pron.} [మూలపదం (Base Lexeme)]
-ఎంత = how much {pron.} [మూలపదం (Base Lexeme)]
-ఎందుకు = why {pron.} [మూలపదం (Base Lexeme)]
-ఎక్కడ = where {pron.} [మూలపదం (Base Lexeme)]
-ఎన్నో = many {pron.} [మూలపదం (Base Lexeme)]
-ఎప్పుడు = when {pron.} [మూలపదం (Base Lexeme)]
-ఎలా = how {pron.} [ఎల- (Universal / Pan- Prefix)]
-ఎవరయినా = whoever {pron.} [మూలపదం (Base Lexeme)]
-ఎవరిదీ = whose {pron.} [మూలపదం (Base Lexeme)]
-ఎవరు = who {pron.} [మూలపదం (Base Lexeme)]
-ఎవరైనా = anyone {pron.} [మూలపదం (Base Lexeme)]
-ఎవరో = someone {pron.} [మూలపదం (Base Lexeme)]
-ఎవరో ఒకరు = somebody {pron.} [సమాసం / పదబంధం (Compound / Multi-word)]
-ఎవ్వరూ = no one {pron.} [మూలపదం (Base Lexeme)]
-ఎవ్వరో = others {pron.} [మూలపదం (Base Lexeme)]
-ఏది = which {pron.} [మూలపదం (Base Lexeme)]
-ఏదీ కాదు = none {pron.} [సమాసం / పదబంధం (Compound / Multi-word)]
-ఏదైనా = anything {pron.} [మూలపదం (Base Lexeme)]
-ఏదో = something {pron.} [మూలపదం (Base Lexeme)]
-ఏమి = what {pron.} [మూలపదం (Base Lexeme)]
-ఏమీలేదు = nothing {pron.} [మూలపదం (Base Lexeme)]
-ఏవో = some {pron.} [మూలపదం (Base Lexeme)]
-కొన్ని = some {pron.} [మూలపదం (Base Lexeme)]
-తన = his/her {pron.} [మూలపదం (Base Lexeme)]
-నా = my {pron.} [మూలపదం (Base Lexeme)]
-నీ = your {pron.} [మూలపదం (Base Lexeme)]
-నువ్వు = you (singular) {pron.} [మూలపదం (Base Lexeme)]
-నేను = I {pron.} [మూలపదం (Base Lexeme)]
-ప్రతివాడు = everyone {pron.} [మూలపదం (Base Lexeme)]
-ప్రతీది = everything {pron.} [మూలపదం (Base Lexeme)]
-మన = our {pron.} [మూలపదం (Base Lexeme)]
-మనము = we {pron.} [మూలపదం (Base Lexeme)]
-మీ = your (plural/respect) {pron.} [మూలపదం (Base Lexeme)]
-మీరు = you (plural/respect) {pron.} [మూలపదం (Base Lexeme)]
-మేము = we (exclusive) {pron.} [మూలపదం (Base Lexeme)]
-వారి = their {pron.} [మూలపదం (Base Lexeme)]
-వారు = they {pron.} [మూలపదం (Base Lexeme)]
+# అంత (pronoun)
+that much [మూలపదం (Base Lexeme)]
+
+# అక్కడివాడు (pronoun)
+that person (far) [అక- (Negation Prefix)]
+
+# అతను (pronoun)
+he [మూలపదం (Base Lexeme)]
+
+# అది (pronoun)
+it [మూలపదం (Base Lexeme)]
+
+# అది (pronoun)
+that [మూలపదం (Base Lexeme)]
+
+# అవి (pronoun)
+those [మూలపదం (Base Lexeme)]
+
+# ఆతడు (pronoun)
+that man [మూలపదం (Base Lexeme)]
+
+# ఆమె (pronoun)
+she [మూలపదం (Base Lexeme)]
+
+# ఇంత (pronoun)
+this much [మూలపదం (Base Lexeme)]
+
+# ఇకడు (pronoun)
+this person (near) [మూలపదం (Base Lexeme)]
+
+# ఇతడు (pronoun)
+this man [మూలపదం (Base Lexeme)]
+
+# ఇది (pronoun)
+this [మూలపదం (Base Lexeme)]
+
+# ఇవి (pronoun)
+these [మూలపదం (Base Lexeme)]
+
+# ఎంత (pronoun)
+how much [మూలపదం (Base Lexeme)]
+
+# ఎందుకు (pronoun)
+why [మూలపదం (Base Lexeme)]
+
+# ఎక్కడ (pronoun)
+where [మూలపదం (Base Lexeme)]
+
+# ఎన్నో (pronoun)
+many [మూలపదం (Base Lexeme)]
+
+# ఎప్పుడు (pronoun)
+when [మూలపదం (Base Lexeme)]
+
+# ఎలా (pronoun)
+how [ఎల- (Universal / Pan- Prefix)]
+
+# ఎవరయినా (pronoun)
+whoever [మూలపదం (Base Lexeme)]
+
+# ఎవరిదీ (pronoun)
+whose [మూలపదం (Base Lexeme)]
+
+# ఎవరు (pronoun)
+who [మూలపదం (Base Lexeme)]
+
+# ఎవరైనా (pronoun)
+anyone [మూలపదం (Base Lexeme)]
+
+# ఎవరో (pronoun)
+someone [మూలపదం (Base Lexeme)]
+
+# ఎవరో ఒకరు (pronoun)
+somebody [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఎవ్వరూ (pronoun)
+no one [మూలపదం (Base Lexeme)]
+
+# ఎవ్వరో (pronoun)
+others [మూలపదం (Base Lexeme)]
+
+# ఏది (pronoun)
+which [మూలపదం (Base Lexeme)]
+
+# ఏదీ కాదు (pronoun)
+none [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఏదైనా (pronoun)
+anything [మూలపదం (Base Lexeme)]
+
+# ఏదో (pronoun)
+something [మూలపదం (Base Lexeme)]
+
+# ఏమి (pronoun)
+what [మూలపదం (Base Lexeme)]
+
+# ఏమీలేదు (pronoun)
+nothing [మూలపదం (Base Lexeme)]
+
+# ఏవో (pronoun)
+some [మూలపదం (Base Lexeme)]
+
+# కొన్ని (pronoun)
+some [మూలపదం (Base Lexeme)]
+
+# తన (pronoun)
+his/her [మూలపదం (Base Lexeme)]
+
+# నా (pronoun)
+my [మూలపదం (Base Lexeme)]
+
+# నీ (pronoun)
+your [మూలపదం (Base Lexeme)]
+
+# నువ్వు (pronoun)
+you (singular) [మూలపదం (Base Lexeme)]
+
+# నేను (pronoun)
+I [మూలపదం (Base Lexeme)]
+
+# ప్రతివాడు (pronoun)
+everyone [మూలపదం (Base Lexeme)]
+
+# ప్రతీది (pronoun)
+everything [మూలపదం (Base Lexeme)]
+
+# మన (pronoun)
+our [మూలపదం (Base Lexeme)]
+
+# మనము (pronoun)
+we [మూలపదం (Base Lexeme)]
+
+# మీ (pronoun)
+your (plural/respect) [మూలపదం (Base Lexeme)]
+
+# మీరు (pronoun)
+you (plural/respect) [మూలపదం (Base Lexeme)]
+
+# మేము (pronoun)
+we (exclusive) [మూలపదం (Base Lexeme)]
+
+# వారి (pronoun)
+their [మూలపదం (Base Lexeme)]
+
+# వారు (pronoun)
+they [మూలపదం (Base Lexeme)]
+

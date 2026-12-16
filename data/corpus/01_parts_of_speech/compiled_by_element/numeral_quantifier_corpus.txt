@@ -1,22 +1,62 @@
 # అంకెలు & కొలతమాటలు (Numerals & Quantifiers) — 20 entries
 
-అన్నీ (quant. all) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఆరు = six [అంకె (Numeral)]
-ఇంకా (quant. more/extra) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఎక్కువ (quant. more) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఎనిమిది = eight [అంకె (Numeral)]
-ఏడు = seven [అంకె (Numeral)]
-ఏదైనా (quant. any) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఐదు = five [అంకె (Numeral)]
-ఒకటి = one [అంకె (Numeral)]
-ఒక్క (quant. only one) [సమాసం / పదబంధం (Compound / Multi-word)]
-కొంచెం (quant. a little) [సమాసం / పదబంధం (Compound / Multi-word)]
-కొన్ని (quant. some) [సమాసం / పదబంధం (Compound / Multi-word)]
-చాలా (quant. a lot/many) [సమాసం / పదబంధం (Compound / Multi-word)]
-తక్కువ (quant. less) [సమాసం / పదబంధం (Compound / Multi-word)]
-తొమ్మిది = nine [అంకె (Numeral)]
-నాలుగు = four [అంకె (Numeral)]
-పది = ten [అంకె (Numeral)]
-ప్రతి (quant. every) [సమాసం / పదబంధం (Compound / Multi-word)]
-మూడు = three [అంకె (Numeral)]
-రెండు = two [అంకె (Numeral)]
+# అన్నీ (numeral / quantifier)
+quant. all [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఆరు (numeral / quantifier)
+six [అంకె (Numeral)]
+
+# ఇంకా (numeral / quantifier)
+quant. more/extra [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఎక్కువ (numeral / quantifier)
+quant. more [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఎనిమిది (numeral / quantifier)
+eight [అంకె (Numeral)]
+
+# ఏడు (numeral / quantifier)
+seven [అంకె (Numeral)]
+
+# ఏదైనా (numeral / quantifier)
+quant. any [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఐదు (numeral / quantifier)
+five [అంకె (Numeral)]
+
+# ఒకటి (numeral / quantifier)
+one [అంకె (Numeral)]
+
+# ఒక్క (numeral / quantifier)
+quant. only one [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# కొంచెం (numeral / quantifier)
+quant. a little [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# కొన్ని (numeral / quantifier)
+quant. some [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# చాలా (numeral / quantifier)
+quant. a lot/many [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# తక్కువ (numeral / quantifier)
+quant. less [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# తొమ్మిది (numeral / quantifier)
+nine [అంకె (Numeral)]
+
+# నాలుగు (numeral / quantifier)
+four [అంకె (Numeral)]
+
+# పది (numeral / quantifier)
+ten [అంకె (Numeral)]
+
+# ప్రతి (numeral / quantifier)
+quant. every [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# మూడు (numeral / quantifier)
+three [అంకె (Numeral)]
+
+# రెండు (numeral / quantifier)
+two [అంకె (Numeral)]
+

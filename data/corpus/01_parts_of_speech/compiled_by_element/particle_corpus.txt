@@ -1,32 +1,92 @@
 # కూరుపులు & కలుపుమాటలు (Postpositions & Particles) — 30 entries
 
-అబ్బా! (intj. relief) [సమాసం / పదబంధం (Compound / Multi-word)]
-అయితే (conj. however) [సమాసం / పదబంధం (Compound / Multi-word)]
-అయినా (conj. even though) [సమాసం / పదబంధం (Compound / Multi-word)]
-అయ్య! (intj. hey) [సమాసం / పదబంధం (Compound / Multi-word)]
-అయ్యా! (intj. oh) [సమాసం / పదబంధం (Compound / Multi-word)]
-అయ్యో! (intj. alas/oh no) [సమాసం / పదబంధం (Compound / Multi-word)]
-అలాగే (conj. as well as) [సమాసం / పదబంధం (Compound / Multi-word)]
-అహా! (intj. wow) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఎందుకంటే (conj. because) [సమాసం / పదబంధం (Compound / Multi-word)]
-ఓహ్! (intj. surprise) [సమాసం / పదబంధం (Compound / Multi-word)]
-కాని (conj. but) [సమాసం / పదబంధం (Compound / Multi-word)]
-కాబట్టి (conj. so/therefore) [సమాసం / పదబంధం (Compound / Multi-word)]
-కింద (prep. under) [సమాసం / పదబంధం (Compound / Multi-word)]
-గాని (conj. either…or) [సమాసం / పదబంధం (Compound / Multi-word)]
-చీ! (intj. disgust) [సమాసం / పదబంధం (Compound / Multi-word)]
-తో (prep. with) [సమాసం / పదబంధం (Compound / Multi-word)]
-దగ్గర (prep. near) [సమాసం / పదబంధం (Compound / Multi-word)]
-పై (prep. on) [సమాసం / పదబంధం (Compound / Multi-word)]
-మధ్య (prep. among/in between) [సమాసం / పదబంధం (Compound / Multi-word)]
-మరియు (conj. and) [సమాసం / పదబంధం (Compound / Multi-word)]
-ముందు (prep. before/in front of) [సమాసం / పదబంధం (Compound / Multi-word)]
-లేకపోతే (conj. otherwise) [సమాసం / పదబంధం (Compound / Multi-word)]
-లేదా (conj. or) [సమాసం / పదబంధం (Compound / Multi-word)]
-లో (prep. in) [సమాసం / పదబంధం (Compound / Multi-word)]
-వద్ద (prep. at) [సమాసం / పదబంధం (Compound / Multi-word)]
-వరకు (prep. till) [సమాసం / పదబంధం (Compound / Multi-word)]
-వావ్! (intj. wow) [సమాసం / పదబంధం (Compound / Multi-word)]
-వెనుక (prep. behind) [సమాసం / పదబంధం (Compound / Multi-word)]
-శభాష్! (intj. bravo) [సమాసం / పదబంధం (Compound / Multi-word)]
-హుర్రే! (intj. hooray) [సమాసం / పదబంధం (Compound / Multi-word)]
+# అబ్బా! (particle / postposition)
+intj. relief [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అయితే (particle / postposition)
+conj. however [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అయినా (particle / postposition)
+conj. even though [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అయ్య! (particle / postposition)
+intj. hey [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అయ్యా! (particle / postposition)
+intj. oh [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అయ్యో! (particle / postposition)
+intj. alas/oh no [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అలాగే (particle / postposition)
+conj. as well as [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# అహా! (particle / postposition)
+intj. wow [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఎందుకంటే (particle / postposition)
+conj. because [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ఓహ్! (particle / postposition)
+intj. surprise [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# కాని (particle / postposition)
+conj. but [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# కాబట్టి (particle / postposition)
+conj. so/therefore [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# కింద (particle / postposition)
+prep. under [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# గాని (particle / postposition)
+conj. either…or [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# చీ! (particle / postposition)
+intj. disgust [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# తో (particle / postposition)
+prep. with [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# దగ్గర (particle / postposition)
+prep. near [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# పై (particle / postposition)
+prep. on [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# మధ్య (particle / postposition)
+prep. among/in between [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# మరియు (particle / postposition)
+conj. and [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# ముందు (particle / postposition)
+prep. before/in front of [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# లేకపోతే (particle / postposition)
+conj. otherwise [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# లేదా (particle / postposition)
+conj. or [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# లో (particle / postposition)
+prep. in [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# వద్ద (particle / postposition)
+prep. at [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# వరకు (particle / postposition)
+prep. till [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# వావ్! (particle / postposition)
+intj. wow [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# వెనుక (particle / postposition)
+prep. behind [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# శభాష్! (particle / postposition)
+intj. bravo [సమాసం / పదబంధం (Compound / Multi-word)]
+
+# హుర్రే! (particle / postposition)
+intj. hooray [సమాసం / పదబంధం (Compound / Multi-word)]
+
