@@ -1,4 +1,4 @@
-/* TelVel - Unified Data Loader, Corpus Parser & UI Utilities */
+/* TelVel - Linguistic Corpus Loader, Search Engine & UI Utilities */
 
 const TelVel = (() => {
   const CACHE = {};
@@ -50,50 +50,18 @@ const TelVel = (() => {
     return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
   }
 
-  const CATEGORY_LABELS = {
-    melimi_core: 'మేలిమి మాటోలి (Core)',
-    everyday_melimi: 'తందరసు వాడుక (Everyday)',
-    contextual_glossary: 'సందర్భోచిత మాటోలి',
-    general_lexicon: 'పెను తెల్లడి (General)',
-    antonym_pairs: 'సాటెదిరి జంటలు',
-    structured_entry: 'మేలిమి తెల్లడి (Structured)',
-    technology_and_software: 'సాంకేతిక & నెంతాది',
-    mobile_and_hardware: 'చేవీనపు మాటోలి',
-    engineering_and_manufacturing: 'మరగారం (Engineering)',
-    politics_and_governance: 'ప్రెమ్మాటం (Politics)',
-    law_crime_and_justice: 'చట్టం & పాటి (Law)',
-    logic_and_reasoning: 'కతన (Logic)',
-    emotions_and_psychology: 'మెదలాలు (Emotions)',
-    weather_and_networks: 'కరోలి & వలకట్టు',
-    war_and_defense: 'పోరు మాటోలి',
-    time_and_calendar: 'కారు మాటోలి',
-    space_and_isro: 'మిన్ను & ఇస్రో',
-    noun: 'పేరుక (Noun)',
-    pronoun: 'మఱుపేరుక (Pronoun)',
-    verb: 'చైవు (Verb)',
-    adjective: 'తనారం (Adjective)',
-    adverb: 'చేరణ (Adverb)',
-    synonym: 'సాటిమాటలు (Synonym)',
-    antonym: 'సాటెదిరి (Antonym)',
-    homonym: 'నెఱమాట (Homonym)',
-    interjection: 'ఉలికుమాట (Interjection)',
-    conjunction: 'కలుపుమాట (Conjunction)',
-    preposition: 'చేరుమాట (Preposition)',
-    quantifier: 'కొలతమాట (Quantifier)',
-    derivative: 'పుట్టుమాట (Derivative)',
-    neologism: 'కొత్తమాట (Neologism)'
-  };
-
+  // Load unified corpus organized strictly by linguistic elements (నుడిపాయలు & మాటకట్టు)
   async function loadAllDictionary() {
     if (CACHE.allDict) return CACHE.allDict;
-    const master = await fetchJson('data/corpus/10_master_datasets/telvel_master_lexicon.json');
+    const master = await fetchJson('data/corpus/06_master_linguistic_corpus/telvel_linguistic_corpus.json');
     if (Array.isArray(master) && master.length > 0) {
       CACHE.allDict = master.map(item => ({
         word: item.term || '',
         meaning: item.meaning || '',
-        role: item.pos || '',
-        category: CATEGORY_LABELS[item.category] || item.category || 'తెల్లడి',
-        rawCategory: item.category || '',
+        element: item.element || 'noun',
+        elementTe: item.element_te || 'పేరుకలు',
+        elementEn: item.element_en || 'Nouns',
+        morphology: item.morphology || 'మూలపదం (Base Lexeme)',
         examples: Array.isArray(item.examples) ? item.examples : []
       }));
       return CACHE.allDict;
@@ -138,32 +106,32 @@ const TelVel = (() => {
     if (CACHE.allArticles) return CACHE.allArticles;
 
     const articleFiles = [
-      ['data/corpus/06_articles_and_news/modern_expressibility_essay.txt', 'వ్యాసం (Essay)', 'మేలిమి తెలుగు'],
-      ['data/corpus/06_articles_and_news/lifelong_learner_essay.txt', 'వ్యాసం (Essay)', 'మేలిమి తెలుగు'],
-      ['data/corpus/06_articles_and_news/ai_and_internet_essays.txt', 'విజ్ఞానం (Knowledge)', 'మేలిమి తెలుగు'],
-      ['data/corpus/06_articles_and_news/software_solutions_modern_workplace.txt', 'విజ్ఞానం (Knowledge)', 'మేలిమి తెలుగు'],
-      ['data/corpus/06_articles_and_news/world_news_digest_nov2026.txt', 'వార్త / విశ్లేషణ', 'ఒలవు క్రోచిదాలు'],
-      ['data/corpus/06_articles_and_news/global_economy_and_gdp_2026.txt', 'వార్త / విశ్లేషణ', 'రోకోటి'],
-      ['data/corpus/06_articles_and_news/yuga_yugeen_bharat_museum.txt', 'వార్త / విశ్లేషణ', 'క్రోచిదాలు'],
-      ['data/corpus/06_articles_and_news/social_media_ban_for_minors.txt', 'వ్యాసం (Essay)', 'సామాజిక విశ్లేషణ'],
-      ['data/corpus/06_articles_and_news/protests_and_regime_change_analysis.txt', 'వార్త / విశ్లేషణ', 'ప్రెమ్మాట విశ్లేషణ'],
-      ['data/corpus/06_articles_and_news/secularism_and_national_identity.txt', 'వ్యాసం (Essay)', 'కాకడెర్మి'],
-      ['data/corpus/06_articles_and_news/world_mental_health_day.txt', 'విజ్ఞానం (Knowledge)', 'ససిమి కోటి'],
-      ['data/corpus/06_articles_and_news/international_security_crisis.txt', 'వార్త / విశ్లేషణ', 'ప్రెమ్మాట కోటి'],
-      ['data/corpus/06_articles_and_news/unemployment_crisis_analysis.txt', 'వార్త / విశ్లేషణ', 'రోకోటి'],
-      ['data/corpus/06_articles_and_news/nature_and_geography_features.txt', 'విజ్ఞానం (Knowledge)', 'ఐకలి & పేర్బైలు'],
-      ['data/corpus/06_articles_and_news/journalism_and_geopolitics_reports.txt', 'వార్త / విశ్లేషణ', 'వనికరం'],
-      ['data/corpus/06_articles_and_news/melimi_telugu_manifesto_intro.txt', 'వ్యాసం (Essay)', 'పరిచయం'],
-      ['data/corpus/07_stories_and_creative/raavakuvalu_part_1_paridora.txt', 'వాకువ (Story)', 'రావాకువలు'],
-      ['data/corpus/07_stories_and_creative/raavakuvalu_part_2_velugukootam.txt', 'వాకువ (Story)', 'రావాకువలు'],
-      ['data/corpus/08_etymology_and_comparative/dravidian_etymology_varam_and_amma.txt', 'నుడి పరిశోధన', 'వెదాయి'],
-      ['data/corpus/08_etymology_and_comparative/telugu_sanskrit_pronoun_comparison.txt', 'నుడి పరిశోధన', 'తులనాత్మక పట్టిక'],
-      ['data/corpus/05_idioms_proverbs_and_phrases/quotes_and_maxims.txt', 'ఉటంకనాలు', 'సూక్తులు']
+      ['data/corpus/05_discourse_and_texts/modern_expressibility_essay.txt', 'వ్యాసం (Essay)', 'మేలిమి తెలుగు'],
+      ['data/corpus/05_discourse_and_texts/lifelong_learner_essay.txt', 'వ్యాసం (Essay)', 'మేలిమి తెలుగు'],
+      ['data/corpus/05_discourse_and_texts/ai_and_internet_essays.txt', 'విజ్ఞానం (Knowledge)', 'మేలిమి తెలుగు'],
+      ['data/corpus/05_discourse_and_texts/software_solutions_modern_workplace.txt', 'విజ్ఞానం (Knowledge)', 'మేలిమి తెలుగు'],
+      ['data/corpus/05_discourse_and_texts/world_news_digest_nov2026.txt', 'వార్త / విశ్లేషణ', 'ఒలవు క్రోచిదాలు'],
+      ['data/corpus/05_discourse_and_texts/global_economy_and_gdp_2026.txt', 'వార్త / విశ్లేషణ', 'రోకోటి'],
+      ['data/corpus/05_discourse_and_texts/yuga_yugeen_bharat_museum.txt', 'వార్త / విశ్లేషణ', 'క్రోచిదాలు'],
+      ['data/corpus/05_discourse_and_texts/social_media_ban_for_minors.txt', 'వ్యాసం (Essay)', 'సామాజిక విశ్లేషణ'],
+      ['data/corpus/05_discourse_and_texts/protests_and_regime_change_analysis.txt', 'వార్త / విశ్లేషణ', 'ప్రెమ్మాట విశ్లేషణ'],
+      ['data/corpus/05_discourse_and_texts/secularism_and_national_identity.txt', 'వ్యాసం (Essay)', 'కాకడెర్మి'],
+      ['data/corpus/05_discourse_and_texts/world_mental_health_day.txt', 'విజ్ఞానం (Knowledge)', 'ససిమి కోటి'],
+      ['data/corpus/05_discourse_and_texts/international_security_crisis.txt', 'వార్త / విశ్లేషణ', 'ప్రెమ్మాట కోటి'],
+      ['data/corpus/05_discourse_and_texts/unemployment_crisis_analysis.txt', 'వార్త / విశ్లేషణ', 'రోకోటి'],
+      ['data/corpus/05_discourse_and_texts/nature_and_geography_features.txt', 'విజ్ఞానం (Knowledge)', 'ఐకలి & పేర్బైలు'],
+      ['data/corpus/05_discourse_and_texts/journalism_and_geopolitics_reports.txt', 'వార్త / విశ్లేషణ', 'వనికరం'],
+      ['data/corpus/05_discourse_and_texts/melimi_telugu_manifesto_intro.txt', 'వ్యాసం (Essay)', 'పరిచయం'],
+      ['data/corpus/05_discourse_and_texts/raavakuvalu_part_1_paridora.txt', 'వాకువ (Story)', 'రావాకువలు'],
+      ['data/corpus/05_discourse_and_texts/raavakuvalu_part_2_velugukootam.txt', 'వాకువ (Story)', 'రావాకువలు'],
+      ['data/corpus/03_semantic_relations/dravidian_etymology_and_cognates.txt', 'నుడి పరిశోధన', 'వెదాయి'],
+      ['data/corpus/03_semantic_relations/comparative_pronoun_declensions.txt', 'నుడి పరిశోధన', 'తులనాత్మక పట్టిక'],
+      ['data/corpus/04_idioms_and_phrases/proverbial_sentences_and_maxims.txt', 'ఉటంకనాలు', 'సూక్తులు']
     ];
 
     const [shortEssaysRaw, fablesRaw, ...fileTexts] = await Promise.all([
-      fetchText('data/corpus/06_articles_and_news/short_essays_basic.txt'),
-      fetchText('data/corpus/07_stories_and_creative/moral_fables.txt'),
+      fetchText('data/corpus/05_discourse_and_texts/short_essays_basic.txt'),
+      fetchText('data/corpus/05_discourse_and_texts/moral_fables.txt'),
       ...articleFiles.map(([path]) => fetchText(path))
     ]);
 

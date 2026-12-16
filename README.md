@@ -1,36 +1,28 @@
-# తెలుగు తెల్లడి (TelVel) — Melimi Telugu Dictionary, Grammar & Corpus
+# తెలుగు తెల్లడి (TelVel) — Linguistic Element Corpus & Web Showcase
 
-A lightweight static web application and structured linguistic repository for **Melimi Telugu (మేలిమి తెలుగు)**.
+A static web application and structured linguistic corpus for **Melimi Telugu (మేలిమి తెలుగు)**, organized strictly by **linguistic elements (నుడిపాయలు & మాటకట్టు)** rather than arbitrary content buckets.
 
 ## Repository Structure
 
 ```text
 TelVel/
-├── index.html                        # Main Dictionary Search & Discovery Page
+├── index.html                        # Interactive Linguistic Element Filter & Lexicon Search
 ├── README.md                         # Project Documentation
 ├── assets/
-│   └── js/app.js                     # Unified Data Loader, Corpus Parser & Search Engine
+│   └── js/app.js                     # Unified Linguistic Corpus Loader & Search Engine
 ├── pages/
-│   ├── read.html                     # Articles, News Analyses, Etymology & Stories Reader
-│   ├── grammar.html                  # Melimi Telugu Word-Building & Traditional Grammar
-│   ├── category.html                 # Parts-of-Speech & Domain Glossary Explorer
-│   ├── vocabulary.html               # Thematic Telugu Names & Cultural Lists
+│   ├── category.html                 # Linguistic Elements & Morphology Explorer (నుడిపాయల కోశం)
+│   ├── grammar.html                  # Melimi Telugu Word-Building & Sandhi Rules (జక్కం)
+│   ├── read.html                     # Discourse, Essays, Etymology & Stories Reader
+│   ├── vocabulary.html               # Structured Linguistic Element Reference Tables
 │   └── script.html                   # Interactive Telugu Alphabet Tracing Practice
 └── data/
-    ├── corpus/                       # Organized, categorized & machine-readable linguistic corpus
-    │   ├── 01_lexicon/
-    │   ├── 02_domain_glossaries/
-    │   ├── 03_grammar_and_morphology/
-    │   ├── 04_parts_of_speech/
-    │   ├── 05_idioms_proverbs_and_phrases/
-    │   ├── 06_articles_and_news/
-    │   ├── 07_stories_and_creative/
-    │   ├── 08_etymology_and_comparative/
-    │   ├── 09_cultural_and_thematic_lists/
-    │   └── 10_master_datasets/       # Master JSON & CSV dictionary (3,256 entries)
-    └── raw-data/                     # Unmodified original source files (mtposts.txt, mtgram.txt, etc.)
+    ├── corpus/                       # Linguistic-element-organized corpus (3,299 entries)
+    │   ├── 01_parts_of_speech/       # పేరుకలు, చైవులు, తనారాలు, చేరణులు, మఱుపేరుకలు, కూరుపులు, అంకెలు
+    │   ├── 02_morphology_and_affixes/# మునుజేర్పులు, వెనుజేర్పులు, మాటలెంబీలు, సంధులు, సమాసాలు
+    │   ├── 03_semantic_relations/    # సాటిమాటలు, సాటెదిరి మాటలు, నెఱమాటలు, ప్రా-ద్రావిడ వెదాయి
+    │   ├── 04_idioms_and_phrases/    # జాతీయాలు, సామెతలు, పొట్టిపలుకులు, కైకట్టు నానుడులు
+    │   ├── 05_discourse_and_texts/   # వ్యాసాలు, వార్తా విశ్లేషణలు, వాకువలు
+    │   └── 06_master_linguistic_corpus/ # Master JSON & CSV tagged with POS & morphological features
+    └── raw-data/                     # Unmodified original source files
 ```
-
-## GitHub Pages Deployment
-1. Extract and upload `index.html`, `README.md`, `assets/`, `pages/`, and `data/` to your repository root (you can remove any old root-level `mtposts.txt` or `mtgram.txt` duplicates since they now live cleanly inside `data/raw-data/`).
-2. Enable GitHub Pages under **Settings → Pages → Deploy from branch (`main` / root)**.

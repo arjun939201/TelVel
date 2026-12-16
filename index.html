@@ -2,7 +2,7 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8">
-  <title>తెలుగు తెల్లడి - Main Page</title>
+  <title>తెలుగు తెల్లడి - నుడిపాయల కోశం</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
@@ -14,12 +14,12 @@
       flex-direction: column;
       align-items: center;
     }
-    h1 { color: #333; margin-bottom: 20px; }
+    h1 { color: #333; margin-bottom: 16px; }
 
     /* Search Section */
     .search-box {
       width: 90%;
-      max-width: 600px;
+      max-width: 650px;
       text-align: center;
       margin-bottom: 10px;
     }
@@ -44,12 +44,12 @@
 
     .filter-row {
       width: 90%;
-      max-width: 600px;
+      max-width: 650px;
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 14px;
       color: #444;
     }
@@ -60,9 +60,35 @@
       gap: 4px;
     }
 
+    /* Linguistic Element Pills */
+    .element-bar {
+      width: 90%;
+      max-width: 650px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .el-chip {
+      padding: 6px 11px;
+      font-size: 13px;
+      background: #fff;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .el-chip.active {
+      background: #6c63ff;
+      color: #fff;
+      border-color: #6c63ff;
+      font-weight: bold;
+    }
+
     .button-row {
       width: 90%;
-      max-width: 600px;
+      max-width: 650px;
       display: flex;
       justify-content: space-around;
       flex-wrap: wrap;
@@ -73,7 +99,7 @@
     /* Results + Random Word + Vocab */
     .result-box, .random-box, .vocab-box {
       width: 90%;
-      max-width: 600px;
+      max-width: 650px;
       min-height: 120px;
       margin-top: 15px;
       padding: 20px;
@@ -115,13 +141,21 @@
       color: #555;
     }
     .category-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
-      color: #555;
-      background: #f0f0f0;
-      padding: 2px 6px;
+      color: #444;
+      background: #eef2ff;
+      padding: 2px 7px;
       border-radius: 5px;
       margin-left: 5px;
+    }
+    .morph-label {
+      font-size: 12px;
+      color: #1e7e34;
+      background: #eaf7ed;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-left: 4px;
     }
     mark {
       background: #ffe66d;
@@ -174,23 +208,38 @@
 
   <!-- Search -->
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="ఏదైనా వెతకండి..." autocomplete="off">
+    <input type="text" id="searchInput" placeholder="పదం, అర్థం లేదా ప్రత్యయం వెతకండి..." autocomplete="off">
     <button onclick="searchWord()">వెతుకు</button>
   </div>
 
   <div class="filter-row">
     <label><input type="radio" name="searchScope" value="all" checked> అన్నీ</label>
     <label><input type="radio" name="searchScope" value="word"> పదం మాత్రమే</label>
-    <label><input type="radio" name="searchScope" value="melimi"> మేలిమి మాటోలి</label>
+    <label><input type="radio" name="searchScope" value="affix"> మును/వెనుజేర్పు కల్పనలు</label>
+  </div>
+
+  <!-- Linguistic Elements Filter Bar -->
+  <div class="element-bar" id="elementBar">
+    <button class="el-chip active" data-el="ALL">అన్ని నుడిపాయలు</button>
+    <button class="el-chip" data-el="noun">పేరుకలు (Nouns)</button>
+    <button class="el-chip" data-el="verb">చైవులు (Verbs)</button>
+    <button class="el-chip" data-el="adjective">తనారాలు (Adjectives)</button>
+    <button class="el-chip" data-el="adverb">చేరణులు (Adverbs)</button>
+    <button class="el-chip" data-el="pronoun">మఱుపేరుకలు (Pronouns)</button>
+    <button class="el-chip" data-el="affixal_formation">మాటకట్టు కల్పనలు (Affixal)</button>
+    <button class="el-chip" data-el="semantic_relation">సాటి &amp; సాటెదిరి (Relations)</button>
+    <button class="el-chip" data-el="phrase_idiom">నానుడులు (Phrases/Idioms)</button>
+    <button class="el-chip" data-el="particle">కూరుపులు (Particles)</button>
+    <button class="el-chip" data-el="numeral_quantifier">అంకెలు &amp; కొలతలు</button>
   </div>
 
   <!-- Search Result -->
   <div class="result-box">
     <div class="box-title">
-      <span>🔎 వెతుకు పంటకాలు</span>
+      <span>🔎 నుడిపాయల వెతుకు పంటకాలు</span>
       <span id="resultCount" style="font-size:13px; font-weight:normal; color:#666;"></span>
     </div>
-    <div id="searchResult">ఇంకా వెతకలేదు.</div>
+    <div id="searchResult">పదం రాయండి లేదా పైన ఉన్న నుడిపాయను ఎంచుకోండి.</div>
     <div id="moreBtnWrap" style="text-align:center; margin-top:10px; display:none;">
       <button style="background:#28a745; font-size:14px; padding:7px 14px;" onclick="renderMoreResults()">మరిన్ని చూపు</button>
     </div>
@@ -199,7 +248,7 @@
   <!-- Random Word -->
   <div class="random-box">
     <div class="box-title">
-      <span>🎲 మీకోసం</span>
+      <span>🎲 మీకోసం (నుడిపాయ పరిచయం)</span>
       <span id="wordTotalBadge" style="font-size:12px; font-weight:normal; color:#666;"></span>
     </div>
     <div id="randomWord">తెస్తున్నా...</div>
@@ -209,9 +258,9 @@
     </div>
   </div>
 
-  <!-- Vocabulary Section -->
+  <!-- Linguistic Element Sections from pages/vocabulary.html -->
   <div class="vocab-box">
-    <div class="box-title">🗂️ మాటోలి (vocabulary)</div>
+    <div class="box-title">🧩 నుడిపాయలు &amp; కల్పనల పట్టికలు</div>
     <div id="vocabContent">తెస్తున్నా...</div>
     <div class="nav-buttons">
       <button onclick="prevVocab()">← వెనకది</button>
@@ -220,9 +269,9 @@
   </div>
 
   <div class="button-row">
+    <button class="read-btn" onclick="window.location.href='pages/category.html'">నుడిపాయల కోశం (Linguistic Elements)</button>
+    <button class="read-btn" onclick="window.location.href='pages/grammar.html'">జక్కం &amp; మాటకట్టు (Grammar)</button>
     <button class="read-btn" onclick="window.location.href='pages/read.html'">చదువు (వ్యాసాలు &amp; వాకువలు)</button>
-    <button class="read-btn" onclick="window.location.href='pages/grammar.html'">జక్కం (Grammar)</button>
-    <button class="read-btn" onclick="window.location.href='pages/category.html'">మాటలమూట</button>
     <button class="read-btn" onclick="window.location.href='pages/script.html'">అక్షర సాధన</button>
   </div>
 
@@ -232,6 +281,7 @@
     let currentMatches = [];
     let renderedCount = 0;
     let currentIndex = 0;
+    let selectedElement = 'ALL';
 
     function formatEntry(entry, query = '') {
       const exHtml = (entry.examples && entry.examples.length)
@@ -241,8 +291,8 @@
         <div class="result-entry">
           <div>
             <span class="entry-word">${TelVel.highlight(entry.word, query)}</span>
-            ${entry.role ? `<span class="category-label">${TelVel.esc(entry.role)}</span>` : ''}
-            <span class="category-label">${TelVel.esc(entry.category)}</span>
+            <span class="category-label">${TelVel.esc(entry.elementTe)} (${TelVel.esc(entry.elementEn)})</span>
+            ${entry.morphology && entry.morphology !== 'మూలపదం (Base Lexeme)' ? `<span class="morph-label">${TelVel.esc(entry.morphology)}</span>` : ''}
           </div>
           ${entry.meaning ? `<div class="entry-meaning">${TelVel.highlight(entry.meaning, query)}</div>` : ''}
           ${exHtml}
@@ -277,31 +327,34 @@
       const resultBox = document.getElementById("searchResult");
       const countEl = document.getElementById("resultCount");
       const moreWrap = document.getElementById("moreBtnWrap");
+      const scope = document.querySelector('input[name="searchScope"]:checked').value;
 
-      if (!query) {
-        resultBox.innerHTML = "ఏదైనా వ్రాయండి...";
+      if (!query && selectedElement === 'ALL' && scope !== 'affix') {
+        resultBox.innerHTML = "పదం రాయండి లేదా పైన ఉన్న నుడిపాయను ఎంచుకోండి.";
         countEl.textContent = "";
         moreWrap.style.display = "none";
         return;
       }
 
-      const scope = document.querySelector('input[name="searchScope"]:checked').value;
       const ql = query.toLowerCase();
 
       currentMatches = allEntries.filter(e => {
-        if (scope === 'melimi' && !e.category.includes('మేలిమి')) return false;
+        if (selectedElement !== 'ALL' && e.element !== selectedElement) return false;
+        if (scope === 'affix' && e.element !== 'affixal_formation' && e.morphology === 'మూలపదం (Base Lexeme)') return false;
+        if (!ql) return true;
         if (scope === 'word') return e.word.toLowerCase().includes(ql);
         return e.word.toLowerCase().includes(ql) ||
                (e.meaning && e.meaning.toLowerCase().includes(ql)) ||
+               (e.morphology && e.morphology.toLowerCase().includes(ql)) ||
                (e.examples && e.examples.some(ex => ex.toLowerCase().includes(ql)));
       });
 
       renderedCount = 0;
       resultBox.innerHTML = "";
-      countEl.textContent = `${currentMatches.length} పంటకాలు`;
+      countEl.textContent = `${currentMatches.length} మాటలు`;
 
       if (currentMatches.length === 0) {
-        resultBox.innerHTML = "❌ ఈ పదం దొరకలేదు.";
+        resultBox.innerHTML = "❌ ఈ నుడిపాయలో సరిపోయే మాటలు దొరకలేదు.";
         moreWrap.style.display = "none";
         return;
       }
@@ -319,7 +372,6 @@
       moreWrap.style.display = renderedCount < currentMatches.length ? 'block' : 'none';
     }
 
-    // Vocabulary Sections from pages/vocabulary.html
     let vocabSections = [];
     let vocabIndex = 0;
 
@@ -367,6 +419,15 @@
       }
       showRandomWord();
       loadVocabulary();
+
+      document.querySelectorAll('#elementBar .el-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#elementBar .el-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedElement = btn.dataset.el;
+          searchWord();
+        });
+      });
 
       let timer;
       const input = document.getElementById("searchInput");

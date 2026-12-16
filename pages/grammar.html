@@ -125,8 +125,8 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
       const [mtGramRaw, tradGramRaw] = await Promise.all([
-        TelVel.fetchText('data/corpus/03_grammar_and_morphology/melimi_grammar_rules_mtgram.txt'),
-        TelVel.fetchText('data/corpus/03_grammar_and_morphology/traditional_telugu_grammar.txt')
+        TelVel.fetchText('data/corpus/02_morphology_and_affixes/melimi_grammar_and_sandhi_rules.txt'),
+        TelVel.fetchText('data/corpus/02_morphology_and_affixes/traditional_telugu_grammar_nudipaya.txt')
       ]);
 
       allSections = [
