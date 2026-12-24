@@ -8,7 +8,11 @@ const TelVel = (() => {
   }
 
   async function fetchText(relPath) {
-    const url = basePath() + relPath;
+    const encodedPath = relPath
+      .split('/')
+      .map(seg => encodeURIComponent(seg))
+      .join('/');
+    const url = basePath() + encodedPath;
     if (CACHE[url]) return CACHE[url];
     try {
       const res = await fetch(url);
@@ -22,7 +26,11 @@ const TelVel = (() => {
   }
 
   async function fetchJson(relPath) {
-    const url = basePath() + relPath;
+    const encodedPath = relPath
+      .split('/')
+      .map(seg => encodeURIComponent(seg))
+      .join('/');
+    const url = basePath() + encodedPath;
     if (CACHE[url]) return CACHE[url];
     try {
       const res = await fetch(url);
@@ -50,23 +58,69 @@ const TelVel = (() => {
     return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
   }
 
+  function parseBnDictionaryText(raw) {
+    if (!raw) return [];
+    const clean = raw.replace(/^\uFEFF/, '');
+    const entries = [];
+
+    for (const line of clean.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || /^page\s*\d+/i.test(trimmed)) continue;
+
+      const match = trimmed.match(/^(.+?)\s*(?:[-–—:=|]|\t+)\s*(.+)$/);
+      const word = (match ? match[1] : trimmed).trim();
+      const meaning = (match ? match[2] : '').trim();
+
+      if (!word) continue;
+      entries.push({
+        word,
+        meaning,
+        element: 'noun',
+        elementTe: 'పేరుకలు',
+        elementEn: 'Nouns',
+        morphology: 'బంగారు నేలలు (1–450)',
+        examples: []
+      });
+    }
+    return entries;
+  }
+
   // Load unified corpus organized strictly by linguistic elements (నుడిపాయలు & మాటకట్టు)
   async function loadAllDictionary() {
     if (CACHE.allDict) return CACHE.allDict;
+
     const master = await fetchJson('data/corpus/06_master_linguistic_corpus/telvel_linguistic_corpus.json');
+    const list = [];
+
     if (Array.isArray(master) && master.length > 0) {
-      CACHE.allDict = master.map(item => ({
-        word: item.term || '',
-        meaning: item.meaning || '',
-        element: item.element || 'noun',
-        elementTe: item.element_te || 'పేరుకలు',
-        elementEn: item.element_en || 'Nouns',
-        morphology: item.morphology || 'మూలపదం (Base Lexeme)',
-        examples: Array.isArray(item.examples) ? item.examples : []
-      }));
-      return CACHE.allDict;
+      for (const item of master) {
+        list.push({
+          word: item.term || '',
+          meaning: item.meaning || '',
+          element: item.element || 'noun',
+          elementTe: item.element_te || 'పేరుకలు',
+          elementEn: item.element_en || 'Nouns',
+          morphology: item.morphology || 'మూలపదం (Base Lexeme)',
+          examples: Array.isArray(item.examples) ? item.examples : []
+        });
+      }
     }
-    return [];
+
+    // Merge BN Text (1 to 450).txt if present (exact casing from archive)
+    const bnRaw = await fetchText('data/corpus/BN Text (1 to 450).txt');
+    if (bnRaw) {
+      const bnEntries = parseBnDictionaryText(bnRaw);
+      const seen = new Set(list.map(e => e.word.trim()));
+      for (const entry of bnEntries) {
+        if (!seen.has(entry.word)) {
+          seen.add(entry.word);
+          list.push(entry);
+        }
+      }
+    }
+
+    CACHE.allDict = list;
+    return CACHE.allDict;
   }
 
   function parseNumberedTexts(raw, tag, source) {
