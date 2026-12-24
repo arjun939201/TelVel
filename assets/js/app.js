@@ -7,12 +7,16 @@ const TelVel = (() => {
     return window.location.pathname.includes('/pages/') ? '../' : './';
   }
 
-  async function fetchText(relPath) {
-    const encodedPath = relPath
+  function encodeRelPath(relPath) {
+    return relPath
       .split('/')
+      .filter(Boolean)
       .map(seg => encodeURIComponent(seg))
       .join('/');
-    const url = basePath() + encodedPath;
+  }
+
+  async function fetchText(relPath) {
+    const url = basePath() + encodeRelPath(relPath);
     if (CACHE[url]) return CACHE[url];
     try {
       const res = await fetch(url);
@@ -26,11 +30,7 @@ const TelVel = (() => {
   }
 
   async function fetchJson(relPath) {
-    const encodedPath = relPath
-      .split('/')
-      .map(seg => encodeURIComponent(seg))
-      .join('/');
-    const url = basePath() + encodedPath;
+    const url = basePath() + encodeRelPath(relPath);
     if (CACHE[url]) return CACHE[url];
     try {
       const res = await fetch(url);
@@ -65,7 +65,7 @@ const TelVel = (() => {
 
     for (const line of clean.split(/\r?\n/)) {
       const trimmed = line.trim();
-      if (!trimmed || /^page\s*\d+/i.test(trimmed)) continue;
+      if (!trimmed || /^(page|pg\.?)\s*\d+/i.test(trimmed)) continue;
 
       const match = trimmed.match(/^(.+?)\s*(?:[-–—:=|]|\t+)\s*(.+)$/);
       const word = (match ? match[1] : trimmed).trim();
@@ -106,8 +106,12 @@ const TelVel = (() => {
       }
     }
 
-    // Merge BN Text (1 to 450).txt if present (exact casing from archive)
-    const bnRaw = await fetchText('data/corpus/BN Text (1 to 450).txt');
+    // Try exact archive casing first, then lowercase fallback
+    let bnRaw = await fetchText('data/corpus/BN Text (1 to 450).txt');
+    if (!bnRaw) {
+      bnRaw = await fetchText('data/corpus/Bn Text (1 to 450).txt');
+    }
+
     if (bnRaw) {
       const bnEntries = parseBnDictionaryText(bnRaw);
       const seen = new Set(list.map(e => e.word.trim()));
